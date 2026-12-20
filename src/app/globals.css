@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #09090b;
+  --color-surface-container-low: #0d0d10;
+  --color-surface-container: #111115;
+  --color-surface-container-high: #18181d;
+  --color-on-surface: #fff;
+  --color-on-surface-variant: #adaaad;
+  --color-primary: #dc2626;
+  --color-primary-bright: #ef4444;
+  --color-primary-deep: #93000b;
+  --color-primary-container: #410002;
+  --color-on-primary-container: #ffdad6;
+  --color-outline-variant: #27272a;
+  --color-whatsapp: #15803d;
+  --radius-card: 12px;
+  --radius-button: 10px;
+  --radius-badge: 6px;
+  --spacing-gutter: 16px;
+  --spacing-section: 48px;
+  --text-display: 40px;
+  --text-display--line-height: 44px;
+  --text-display-mobile: 30px;
+  --text-display-mobile--line-height: 34px;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-small: 14px;
+  --text-small--line-height: 21px;
+}
+
+@theme inline {
+  --font-sans: var(--radio), sans-serif;
+  --font-display: var(--red-hat), sans-serif;
+  --font-mono: var(--fira), monospace;
+}
+
+@layer base {
+  body { @apply bg-surface text-on-surface font-sans text-body; }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight; }
+  h1 { @apply text-display-mobile md:text-display; }
+  h2 { @apply text-headline-lg; }
+  h3 { @apply text-headline-md; }
+  :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    a, button {
+      transition: transform 150ms ease-out, opacity 150ms ease-out,
+        color 150ms ease-out, background-color 150ms ease-out;
+    }
+  }
+}
