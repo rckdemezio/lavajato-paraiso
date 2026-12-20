@@ -6,6 +6,20 @@ Página de serviços para o Lava Jato e Borracharia Paraíso, em Palmeira dos Í
 
 **Demonstrações em vídeo** · [Desktop em MP4](https://raw.githubusercontent.com/rckdemezio/lavajato-paraiso/main/docs/media/paraiso-desktop.mp4) · [Celular em MP4](https://raw.githubusercontent.com/rckdemezio/lavajato-paraiso/main/docs/media/paraiso-mobile.mp4)
 
+## Resultado em produção
+
+[Site publicado](https://lavajato-paraiso.vercel.app) · [Relatório PageSpeed Insights (mobile)](https://pagespeed.web.dev/analysis/https-lavajato-paraiso-vercel-app/3klocy7xx9mtmcjbeevkg6?form_factor=mobile)
+
+| Auditoria mobile — 20/12/2026 | Pontuação |
+|---|---:|
+| Desempenho | 100/100 |
+| Acessibilidade | 100/100 |
+| Práticas recomendadas | 100/100 |
+| SEO | 100/100 |
+| Navegação agêntica | 2/2 |
+
+Resultado de uma execução do PageSpeed Insights apresentada pelo desenvolvedor. São métricas de laboratório, não garantias de desempenho em campo, segurança ou posicionamento em buscas.
+
 ## Experiência no celular
 
 | Abertura | Navegação | Painel em 3D | Processo |
@@ -52,7 +66,7 @@ O projeto funciona com os valores padrão. Para sobrescrevê-los, copie [`.env.e
 |---|---|---|
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número com código do país e DDD | `5582982109350` |
 | `NEXT_PUBLIC_MAPS_URL` | Destino de “Abrir no mapa” | Busca pelo endereço cadastrado |
-| `NEXT_PUBLIC_SITE_URL` | Canonical, sitemap, JSON-LD e compartilhamento | `http://localhost:3000` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical, sitemap, JSON-LD e compartilhamento | localhost em desenvolvimento; domínio Vercel em produção |
 
 **Antes de publicar na Vercel**, defina o domínio HTTPS em `NEXT_PUBLIC_SITE_URL` e refaça o build. A publicação do código no GitHub é independente da configuração do domínio.
 
@@ -126,6 +140,5 @@ No Chrome sem extensões, abra a página de produção e execute Lighthouse em m
 
 - TODO_PREENCHER — Confirmar significado e categoria de “conserto de painel de carro e moto”. O slug conserto-painel segue oculto e a categoria é provisória.
 - TODO_PREENCHER — Link direto do Google Maps (NEXT_PUBLIC_MAPS_URL).
-- TODO_PREENCHER — Domínio de produção (NEXT_PUBLIC_SITE_URL).
-- TODO_PREENCHER — Redes sociais, se houver.
+- Instagram oficial integrado ao rodapé e ao JSON-LD.
 - TODO_PREENCHER — Tempos estimados por serviço, caso queira exibir.
