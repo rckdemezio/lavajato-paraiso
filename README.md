@@ -36,7 +36,7 @@ npm ci
 npm run dev
 ```
 
-Abra a [página inicial](http://localhost:3000) ou o [teste interativo da roda](http://localhost:3000/teste-3d). Para validar a versão de produção, encerre o servidor de desenvolvimento e execute os comandos abaixo.
+Abra a [página inicial](http://localhost:3000). Para validar a versão de produção, encerre o servidor de desenvolvimento e execute os comandos abaixo.
 
 ```bash
 npm run lint
@@ -115,7 +115,7 @@ As âncoras usam rolagem suave apenas quando o navegador permite movimento. No c
 - [ ] Importar como Next.js, raiz do repositório, Node 24.x, instalação com npm ci e build com npm run build.
 - [ ] Verificar NEXT_PUBLIC_WHATSAPP_NUMBER. Padrão 5582982109350, com 55, DDD e número sem pontuação.
 - [ ] Definir NEXT_PUBLIC_MAPS_URL ou testar a busca automática pelo endereço completo.
-- [ ] Configurar o domínio e NEXT_PUBLIC_SITE_URL com origem HTTPS. O padrão local é http://localhost:3000. Refazer o build após alterar variáveis públicas.
+- [ ] Configurar o domínio e NEXT_PUBLIC_SITE_URL com origem HTTPS. O padrão em desenvolvimento é http://localhost:3000; em produção, https://lavajato-paraiso.vercel.app. Refazer o build após alterar variáveis públicas.
 - [ ] Conferir mensagens, ligação, mapa, teclado, movimento reduzido, canonical, imagem social, robots e sitemap no domínio final.
 
 ## Medição mobile
