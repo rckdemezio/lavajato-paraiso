@@ -1,10 +1,81 @@
 # Lava Jato e Borracharia Paraíso
 
-Landing page em pt-BR para pedidos de orçamento em Palmeira dos Índios, AL.
+Página de serviços para o Lava Jato e Borracharia Paraíso, em Palmeira dos Índios, AL. O visitante escolhe o serviço, vê o antes e depois do interior do carro e abre o WhatsApp com o pedido de orçamento já preenchido.
 
-## Desenvolvimento
+![Página inicial no desktop com o botão de orçamento e a roda 3D](docs/media/desktop-inicio.png)
 
-Use Node 24.x e npm. Rode `npm ci`, copie `.env.example` para `.env.local` se precisar alterar os padrões e execute `npm run dev`. Para testar a versão de produção, rode `npm run lint`, `npm run build` e `npm start`.
+**Demonstrações em vídeo** · [Desktop em MP4](https://raw.githubusercontent.com/rckdemezio/lavajato-paraiso/main/docs/media/paraiso-desktop.mp4) · [Celular em MP4](https://raw.githubusercontent.com/rckdemezio/lavajato-paraiso/main/docs/media/paraiso-mobile.mp4)
+
+## Experiência no celular
+
+| Abertura | Navegação | Painel em 3D | Processo |
+|:---:|:---:|:---:|:---:|
+| ![Início e orçamento](docs/media/mobile-inicio.png) | ![Menu de seções](docs/media/mobile-menu.png) | ![Vista explodida ilustrativa](docs/media/mobile-painel.png) | ![Roda e etapas do processo](docs/media/mobile-processo.png) |
+
+<details>
+<summary>Ver serviços, painel e processo no desktop</summary>
+
+![Cartões de serviços e links para orçamento](docs/media/desktop-servicos.png)
+
+![Vista explodida do painel a partir da foto](docs/media/desktop-painel.png)
+
+![Roda 3D e processo de atendimento](docs/media/desktop-processo.png)
+
+</details>
+
+As [capturas e gravações](docs/media) foram feitas com Playwright no Chromium, em 1366 × 768 e 412 × 892. Os vídeos mostram o build local de produção, sem áudio. A vista explodida do painel é uma ilustração baseada na foto.
+
+## Executar localmente
+
+Use **Node.js 24.x** e **npm**.
+
+```bash
+git clone https://github.com/rckdemezio/lavajato-paraiso.git
+cd lavajato-paraiso
+npm ci
+npm run dev
+```
+
+Abra a [página inicial](http://localhost:3000) ou o [teste interativo da roda](http://localhost:3000/teste-3d). Para validar a versão de produção, encerre o servidor de desenvolvimento e execute os comandos abaixo.
+
+```bash
+npm run lint
+npm run build
+npm start
+```
+
+## Configuração
+
+O projeto funciona com os valores padrão. Para sobrescrevê-los, copie [`.env.example`](.env.example) para `.env.local`. As variáveis públicas são incorporadas no build.
+
+| Variável | Uso | Padrão |
+|---|---|---|
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número com código do país e DDD | `5582982109350` |
+| `NEXT_PUBLIC_MAPS_URL` | Destino de “Abrir no mapa” | Busca pelo endereço cadastrado |
+| `NEXT_PUBLIC_SITE_URL` | Canonical, sitemap, JSON-LD e compartilhamento | `http://localhost:3000` |
+
+**Antes de publicar na Vercel**, defina o domínio HTTPS em `NEXT_PUBLIC_SITE_URL` e refaça o build. A publicação do código no GitHub é independente da configuração do domínio.
+
+## Estrutura do projeto
+
+| Diretório | Responsabilidade |
+|---|---|
+| [src/app](src/app) | Next.js App Router, estilos Tailwind, metadados e rotas |
+| [src/components](src/components) | Seções, menu, FAQ, fotos e controles acessíveis |
+| [src/data](src/data) | Serviços, dados do estabelecimento e textos aprovados |
+| [src/lib](src/lib) | Configuração, links de WhatsApp e carregamento após a pintura |
+| [src/three](src/three) | Roda procedural, câmera, partículas e ciclo de vida do WebGL |
+| [public/images](public/images) | Logotipos, fotos e imagem estática da roda |
+
+## Desempenho e acessibilidade
+
+O HTML inicial inclui o texto e os links de orçamento. No celular, o primeiro gesto ativa o WebGL. A preferência por movimento reduzido mantém a roda estática. O mapa só é solicitado após o toque.
+
+| Lighthouse mobile | Desempenho | Acessibilidade | SEO | LCP | CLS |
+|---|---:|---:|---:|---:|---:|
+| Mediana local de três execuções | 99 | 100 | 100 | 1,89 s | 0 |
+
+A auditoria inicial não inclui o custo do primeiro gesto no celular. O [histórico técnico](docs/historico.md) registra a evolução da cena e as medições anteriores.
 
 ## Mapa por sessão
 
@@ -23,7 +94,21 @@ A fonte de dados é `src/data/paraiso.ts`.
 3. Para mudar o horário, altere `hours.opens` e `hours.closes` no formato de 24 horas HH:MM. A página, o FAQ e o JSON-LD usam os mesmos horários. Se mudarem os dias, atualize `hours.days` com os nomes do schema.org e ajuste os textos no FAQ, em `HeroSection.tsx`, em `LocationFaqSection.tsx` e na descrição de `page.tsx`.
 4. Rode o lint e o build. Confira os cartões e os links pré-preenchidos sem enviar mensagens. Compare o horário publicado com o JSON-LD no HTML da rota principal.
 
-O JPEG original está em `public/images/lava-jato.jpeg`. O PNG anexado está em `public/images/emblema.png`. Referências de design no Stitch e no [Figma](https://www.figma.com/design/1ukMP91hg3zmm7yGEvdXxk/?node-id=0-1). Consultas complementares em [AI for UI](https://aiforui.dev/skills) e [img2threejs](https://img2threejs.org/skill).
+## Interações e imagens
+
+A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanha a rolagem e conserva a pinça fixa. Three aguarda a primeira pintura e, no celular, a primeira interação ou rolagem. GSAP carrega na aproximação da borracharia. Com movimento reduzido a roda fica estática. A fachada do mapa é uma textura CSS decorativa. Apenas o botão “Carregar Google Maps” cria o iframe, usando o endereço do cadastro. “Abrir no mapa” continua usando NEXT_PUBLIC_MAPS_URL quando configurada.
+
+### Como publicar fotos
+
+- TODO_PREENCHER — Solicitar ao dono fotos autorizadas de uma mesma lavagem, antes e depois, com enquadramento equivalente. Salvar em `public/images/antes-depois/antes.webp` e `public/images/antes-depois/depois.webp`. Usar a mesma proporção, de preferência 4:3. Sem o par completo, a produção usa uma ilustração de banco. Com o par completo o controle aceita arraste, toque e setas do teclado.
+- TODO_PREENCHER — Solicitar fotos autorizadas do local. Salvar em WebP em `public/images/galeria/`. Em `src/components/Photos.tsx`, adicionar ao vetor `gallery` um objeto por arquivo com `file` (nome com extensão) e `alt` (descrição fiel da imagem). A galeria só aparece em produção quando existe ao menos uma foto cadastrada e presente.
+- Os espaços marcados para teste aparecem somente com `npm run dev`. Depois de adicionar as imagens, refazer o build e conferir no desktop e no celular. Evitar colocar material não autorizado em `public`, pois os arquivos são acessíveis diretamente.
+
+A montagem autorizada do painel e do porta-copos fica em `public/images/antes-depois/interior.png`. O componente `Interior.tsx` usa Next Image para entregar os dois pares em janelas separadas, com ampliação e troca pelo teclado. Os recortes de exibição pressupõem a composição original de 941 × 1672. Esta foto não comprova lavagem de bancos nem conserto de painel.
+
+O botão “Explorar painel em 3D” carrega `Dashboard.tsx` sob demanda. A varredura parte do painel da foto e projeta camadas vetoriais em profundidade. A vista explodida é uma ilustração e não serve como orientação de desmontagem. Ao trocar a montagem, recalibre o enquadramento em `Interior.tsx` e os contornos do desenho em `Dashboard.tsx`. Com movimento reduzido a projeção abre na posição final e o controle manual continua disponível.
+
+As âncoras usam rolagem suave apenas quando o navegador permite movimento. No celular, teste o menu com Tab, Shift+Tab, Esc, clique fora e o botão de fechar. A classe `close-icon` também é usada nas ampliações da galeria de comparações.
 
 ## Checklist Vercel
 
@@ -44,92 +129,3 @@ No Chrome sem extensões, abra a página de produção e execute Lighthouse em m
 - TODO_PREENCHER — Domínio de produção (NEXT_PUBLIC_SITE_URL).
 - TODO_PREENCHER — Redes sociais, se houver.
 - TODO_PREENCHER — Tempos estimados por serviço, caso queira exibir.
-
-## Sessão B — roda procedural
-
-Acesse [o teste local](http://localhost:3000/teste-3d) após iniciar o servidor. A rota tem metadados de não indexação. Os botões Abertura, Espuma, Acabamento e Pneu selecionam respectivamente `hero`, `foam`, `finish` e `tire`. O controle percorre o progresso de 0 a 1. A página principal compartilha a mesma implementação desde a Sessão C.
-
-- `src/components/Wheel.tsx` reserva um quadrado e exibe o WebP transparente capturado da própria roda. A preferência de movimento reduzido evita o carregamento inicial do módulo 3D.
-- `src/components/WheelRuntime.tsx` cria um canvas por montagem. Ao trocar de etapa, preserva a instância. Sem contexto WebGL 2 ou em caso de perda, a imagem continua disponível.
-- `src/three/contract.ts` define a API. `src/three/ParaisoScene.ts` controla câmera, iluminação, partículas e descarte. `src/three/wheel.ts` contém a geometria sem modelos externos.
-- O teto é de 30 quadros por segundo, com DPR de até 1,5 abaixo de 768 px e 2 nas demais larguras. A cena pausa fora da área visível e com a aba oculta.
-- Na inspeção do canvas, `data-triangles` e `data-points` mostram as contagens de `renderer.info.render`. A roda usa 19.360 triângulos, incluindo as instâncias. A espuma usa 72 pontos durante a etapa e a transição de saída, sem triângulos adicionais.
-
-### Tamanho do 3D no build da Sessão B
-
-O manifesto `.next/react-loadable-manifest.json` associa três arquivos a `WheelRuntime`. A soma dos tamanhos minificados é **586.679 bytes** (572,9 KiB). Com `node:zlib.gzipSync` aplicado por arquivo, a soma é **148.350 bytes** (144,9 KiB). A transferência real depende da compressão do servidor. Esses números excluem o WebP e o código comum da página.
-
-| Arquivo | Bytes | Bytes gzip |
-| --- | ---: | ---: |
-| Three.js b536a0f1 | 356.644 | 84.397 |
-| Three.js bd904a5c | 223.014 | 60.748 |
-| Cena 813 | 7.021 | 3.205 |
-
-## Sessão C — abertura e rolagem
-
-- `SiteHeader.tsx` e `BrandMark.tsx` usam navegação por âncoras e um diálogo modal no celular. Teste Tab, Shift+Tab, Esc e a volta do foco ao botão.
-- `sections/HeroSection.tsx` entrega título, horário, subtítulo e links no HTML estático. `Wheel.tsx` aguarda uma pintura antes de carregar o módulo com `next/dynamic` e SSR desativado.
-- `ScrollWheel.tsx` usa GSAP e ScrollTrigger para alternar os estágios. `WheelRuntime.tsx` move o mesmo canvas entre a abertura e `sections/ProcessSection.tsx`. A lista é estática sob movimento reduzido. Verifique também a rolagem inversa e a mudança de largura da janela.
-- A Sessão D substituiu as versões compactas de Serviços, Diferencial e Localização.
-
-### JavaScript da página principal
-
-Medição de produção com webpack. O JS inicial inclui os scripts externos do HTML de `/` usados pelo Chrome, incluindo o runtime compartilhado. Os módulos adicionais vêm de `.next/react-loadable-manifest.json`. A soma usa cada arquivo uma vez, com gzip padrão do Node por arquivo. HTML, dados inline, CSS, imagens, fontes e polyfills legados estão fora da conta. Os módulos assíncronos podem ser baixados logo após a hidratação.
-
-| Grupo | Bytes minificados | Bytes gzip |
-| --- | ---: | ---: |
-| Inicial, incluindo Next e React | 480.183 | 144.547 |
-| GSAP e ScrollTrigger | 115.149 | 45.704 |
-| Cena 3D e Three.js | 586.881 | 148.413 |
-| Total com animações | 1.182.213 | 338.664 |
-
-## Sessão D — conteúdo e descoberta local
-
-- `src/components/sections/ServicesSection.tsx` agrupa os cartões confirmados e a chamada do diferencial. `LocationFaqSection.tsx` reúne a localização, o FAQ e o rodapé. `Faq.tsx` e `FloatingContact.tsx` cuidam das interações.
-- `src/lib/afterPaint.ts` adia os módulos de movimento. Three carrega após a pintura com movimento permitido. GSAP e ScrollTrigger são solicitados quando o processo se aproxima da tela.
-- `src/app/page.tsx` gera os metadados e os dados estruturados AutoRepair. A capa social fica em `public/capa.png` (1200 × 630). Verifique `/robots.txt`, `/sitemap.xml`, o ícone e a capa no endereço publicado. O sitemap contém apenas a página principal.
-- Antes de publicar, defina NEXT_PUBLIC_SITE_URL com o domínio real e refaça o build. Sem essa variável, os endereços absolutos de SEO apontam para localhost.
-
-### Medições da Sessão D
-
-Build local de produção, Lighthouse 13.9.1 mobile, três execuções independentes.
-
-| Métrica | 1 | 2 | 3 | Mediana |
-| --- | ---: | ---: | ---: | ---: |
-| Desempenho | 97 | 98 | 99 | 98 |
-| Acessibilidade | 100 | 100 | 100 | 100 |
-| SEO | 100 | 100 | 100 | 100 |
-| LCP (s) | 2,14 | 1,89 | 1,74 | 1,89 |
-| CLS | 0 | 0 | 0 | 0 |
-
-O relatório de navegação não forneceu INP. Em uma sessão separada de Chrome com largura de 390 px, WebGL por software e cinco interações automatizadas (menu, Esc e três perguntas), a biblioteca web-vitals mediu **192 ms**. O INP de usuários reais ainda precisa ser acompanhado após a publicação.
-
-No mesmo teste, a primeira pintura ocorreu em 296 ms. As requisições da cena começaram em 310,5 ms e as de GSAP em 4,43 s durante a rolagem. O JS inicial somou 145.737 bytes gzip, o GSAP com ScrollTrigger 45.704 bytes e a cena 148.413 bytes (586.881 bytes minificados).
-
-## Sessão E — acabamento e fotos
-
-A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanha a rolagem e conserva a pinça fixa. Three aguarda a primeira pintura e, no celular, a primeira interação ou rolagem. GSAP carrega na aproximação da borracharia. Com movimento reduzido a roda fica estática. A fachada do mapa é uma textura CSS decorativa. Apenas o botão “Carregar Google Maps” cria o iframe, usando o endereço do cadastro. “Abrir no mapa” continua usando NEXT_PUBLIC_MAPS_URL quando configurada.
-
-### Como publicar fotos
-
-- TODO_PREENCHER — Solicitar ao dono fotos autorizadas de uma mesma lavagem, antes e depois, com enquadramento equivalente. Salvar em `public/images/antes-depois/antes.webp` e `public/images/antes-depois/depois.webp`. Usar a mesma proporção, de preferência 4:3. Sem o par completo, a produção usa uma ilustração de banco. Com o par completo o controle aceita arraste, toque e setas do teclado.
-- TODO_PREENCHER — Solicitar fotos autorizadas do local. Salvar em WebP em `public/images/galeria/`. Em `src/components/Photos.tsx`, adicionar ao vetor `gallery` um objeto por arquivo com `file` (nome com extensão) e `alt` (descrição fiel da imagem). A galeria só aparece em produção quando existe ao menos uma foto cadastrada e presente.
-- Os espaços marcados para teste aparecem somente com `npm run dev`. Depois de adicionar as imagens, refazer o build e conferir no desktop e no celular. Evitar colocar material não autorizado em `public`, pois os arquivos são acessíveis diretamente.
-
-A montagem autorizada do painel e do porta-copos fica em `public/images/antes-depois/interior.png`. O componente `Interior.tsx` usa Next Image para entregar os dois pares em janelas separadas, com ampliação e troca pelo teclado. Os recortes de exibição pressupõem a composição original de 941 × 1672. Esta foto não comprova lavagem de bancos nem conserto de painel.
-
-O botão “Explorar painel em 3D” carrega `Dashboard.tsx` sob demanda. A varredura parte do painel da foto e projeta camadas vetoriais em profundidade. A vista explodida é uma ilustração e não serve como orientação de desmontagem. Ao trocar a montagem, recalibre o enquadramento em `Interior.tsx` e os contornos do desenho em `Dashboard.tsx`. Com movimento reduzido a projeção abre na posição final e o controle manual continua disponível.
-
-As âncoras usam rolagem suave apenas quando o navegador permite movimento. No celular, teste o menu com Tab, Shift+Tab, Esc, clique fora e o botão de fechar. A classe `close-icon` também é usada nas ampliações da galeria de comparações.
-
-### Medição da Sessão E antes da troca de imagem e da animação de entrada
-
-Lighthouse mobile local, build de produção. Desempenho de 91, 97 e 98 nas três execuções válidas, mediana 97. Acessibilidade e SEO de 100 nas três. LCP mediano de 1,84 s e CLS de 0. Uma execução sem CSS e JavaScript por indisponibilidade dos arquivos foi descartada e repetida com uma cópia isolada do build. A auditoria de navegação não mede INP.
-
-A roda e o runtime somaram 587.346 bytes minificados (148.571 bytes gzip). O módulo da vista explodida carrega ao abrir o painel e soma 5.031 bytes minificados (2.261 bytes gzip).
-
-Na abertura, o pneu em SVG ocupa somente a área da roda. No celular o indicador dá lugar ao WebP após 850 ms e o primeiro gesto ativa a roda 3D. No desktop o primeiro quadro 3D dispara a transição, com saída automática em cerca de dois segundos se WebGL ou JavaScript falharem. O texto e os links permanecem disponíveis. A opção de movimento reduzido omite o indicador animado e mantém o WebP.
-
-### Medição com a nova montagem e o pneu de abertura
-
-Lighthouse mobile no build de produção local, três execuções. Desempenho 96, 100 e 99 (mediana 99), acessibilidade e SEO 100 nas três, LCP mediano 1,89 s e CLS 0. No celular, o custo do WebGL ocorre após o primeiro gesto e fica fora da auditoria inicial de navegação.
