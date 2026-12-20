@@ -37,6 +37,7 @@ const schema = {
   url: env.siteUrl,
   image: image.url,
   telephone: `+${business.number}`,
+  sameAs: [business.instagram],
   address: {
     "@type": "PostalAddress",
     streetAddress: business.street, addressLocality: business.city,
