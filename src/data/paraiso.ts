@@ -19,6 +19,7 @@ export const business = {
   address: `${street}, ${city} - ${state}`,
   phone: "(82) 98210-9350",
   number: "5582982109350",
+  instagram: "https://www.instagram.com/lavajato_e.borracharia_paraiso/",
   hours,
   interval: `${formatHour(hours.opens)} às ${formatHour(hours.closes)}`,
 } as const;
