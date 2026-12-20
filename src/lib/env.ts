@@ -18,5 +18,5 @@ export const env = {
   whatsappNumber: /^55[1-9]\d\d{8,9}$/.test(number) ? number : business.number,
   mapsUrl: maps && /^(?:(?:maps\.|www\.)?google\.com(?:\.br)?|maps\.app\.goo\.gl|goo\.gl)$/.test(maps.hostname)
     ? maps.href : `https://maps.google.com/?q=${encodeURIComponent(business.address)}`,
-  siteUrl: webUrl(process.env.NEXT_PUBLIC_SITE_URL)?.origin ?? "http://localhost:3000",
+  siteUrl: webUrl(process.env.NEXT_PUBLIC_SITE_URL)?.origin ?? (process.env.NODE_ENV === "production" ? "https://lavajato-paraiso.vercel.app" : "http://localhost:3000"),
 } as const;
