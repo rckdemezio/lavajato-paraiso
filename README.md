@@ -8,15 +8,20 @@ Use Node 24.x e npm. Rode `npm ci`, copie `.env.example` para `.env.local` se pr
 
 ## Mapa por sessão
 
-- A — App Router, fontes e tokens em `src/app`, dados em `src/data/paraiso.ts`, configuração e mensagens em `src/lib`. Página inicial provisória com contato funcional.
+- A — App Router, fontes e tokens em `src/app`, dados em `src/data/paraiso.ts`, configuração e mensagens em `src/lib`.
 - B — Cena procedural em `src/three/ParaisoScene.ts` e alternativa estática.
 - C — Cabeçalho, abertura e processo com ScrollTrigger.
 - D — Serviços, diferencial, localização, FAQ, rodapé, SEO e acessibilidade.
-- Encerramento — Medições mobile e revisão do deploy. Repetir a medição do 3D após a integração na página principal.
+- Encerramento — Medições mobile e revisão do deploy. Confirmar os indicadores novamente no domínio definitivo.
 
 ## Conteúdo
 
-Em `src/data/paraiso.ts`, mantenha slugs únicos e use somente `confirmedServices` nas telas. Confirme categoria, título, descrição e itens antes de ativar um serviço. Preencha o tempo opcional apenas com autorização. O valor depende da avaliação. Edite `hours` em formato de 24 horas e confira os textos de dias da semana se a escala mudar. O intervalo é formatado automaticamente.
+A fonte de dados é `src/data/paraiso.ts`.
+
+1. Para cadastrar um serviço, use `service(slug, detalhes)` com slug único e estável. Defina `category` como `lava-jato` ou `borracharia`, preencha `title`, `summary` e `includes` e mantenha `confirmed: false` até a confirmação do dono. Use `confirmedServices` nas telas e nos links. O título também entra na mensagem de orçamento.
+2. Para exibir a duração, informe `estimatedTime` nos detalhes apenas após confirmação. Se ausente ou vazio, o cartão omite o campo. O orçamento é feito na avaliação. Reserve `highlight: true` para o diferencial e confira a chamada de destaque em `ServicesSection.tsx`.
+3. Para mudar o horário, altere `hours.opens` e `hours.closes` no formato de 24 horas HH:MM. A página, o FAQ e o JSON-LD usam os mesmos horários. Se mudarem os dias, atualize `hours.days` com os nomes do schema.org e ajuste os textos no FAQ, em `HeroSection.tsx`, em `LocationFaqSection.tsx` e na descrição de `page.tsx`.
+4. Rode o lint e o build. Confira os cartões e os links pré-preenchidos sem enviar mensagens. Compare o horário publicado com o JSON-LD no HTML da rota principal.
 
 O JPEG original está em `public/images/lava-jato.jpeg`. O PNG anexado está em `public/images/emblema.png`. Referências de design no Stitch e no [Figma](https://www.figma.com/design/1ukMP91hg3zmm7yGEvdXxk/?node-id=0-1). Consultas complementares em [AI for UI](https://aiforui.dev/skills) e [img2threejs](https://img2threejs.org/skill).
 
@@ -65,7 +70,7 @@ O manifesto `.next/react-loadable-manifest.json` associa três arquivos a `Wheel
 - `SiteHeader.tsx` e `BrandMark.tsx` usam navegação por âncoras e um diálogo modal no celular. Teste Tab, Shift+Tab, Esc e a volta do foco ao botão.
 - `sections/HeroSection.tsx` entrega título, horário, subtítulo e links no HTML estático. `Wheel.tsx` aguarda uma pintura antes de carregar o módulo com `next/dynamic` e SSR desativado.
 - `ScrollWheel.tsx` usa GSAP e ScrollTrigger para alternar os estágios. `WheelRuntime.tsx` move o mesmo canvas entre a abertura e `sections/ProcessSection.tsx`. A lista é estática sob movimento reduzido. Verifique também a rolagem inversa e a mudança de largura da janela.
-- Os destinos Serviços, Diferencial e Localização já estão disponíveis em formato compacto em `src/app/page.tsx`. A Sessão D completa essas seções.
+- A Sessão D substituiu as versões compactas de Serviços, Diferencial e Localização.
 
 ### JavaScript da página principal
 
@@ -77,3 +82,26 @@ Medição de produção com webpack. O JS inicial inclui os scripts externos do 
 | GSAP e ScrollTrigger | 115.149 | 45.704 |
 | Cena 3D e Three.js | 586.881 | 148.413 |
 | Total com animações | 1.182.213 | 338.664 |
+
+## Sessão D — conteúdo e descoberta local
+
+- `src/components/sections/ServicesSection.tsx` agrupa os cartões confirmados e a chamada do diferencial. `LocationFaqSection.tsx` reúne a localização, o FAQ e o rodapé. `Faq.tsx` e `FloatingContact.tsx` cuidam das interações.
+- `src/lib/afterPaint.ts` adia os módulos de movimento. Three carrega após a pintura com movimento permitido. GSAP e ScrollTrigger são solicitados quando o processo se aproxima da tela.
+- `src/app/page.tsx` gera os metadados e os dados estruturados AutoRepair. A capa social fica em `public/capa.png` (1200 × 630). Verifique `/robots.txt`, `/sitemap.xml`, o ícone e a capa no endereço publicado. O sitemap contém apenas a página principal.
+- Antes de publicar, defina NEXT_PUBLIC_SITE_URL com o domínio real e refaça o build. Sem essa variável, os endereços absolutos de SEO apontam para localhost.
+
+### Medições da Sessão D
+
+Build local de produção, Lighthouse 13.9.1 mobile, três execuções independentes.
+
+| Métrica | 1 | 2 | 3 | Mediana |
+| --- | ---: | ---: | ---: | ---: |
+| Desempenho | 97 | 98 | 99 | 98 |
+| Acessibilidade | 100 | 100 | 100 | 100 |
+| SEO | 100 | 100 | 100 | 100 |
+| LCP (s) | 2,14 | 1,89 | 1,74 | 1,89 |
+| CLS | 0 | 0 | 0 | 0 |
+
+O relatório de navegação não forneceu INP. Em uma sessão separada de Chrome com largura de 390 px, WebGL por software e cinco interações automatizadas (menu, Esc e três perguntas), a biblioteca web-vitals mediu **192 ms**. O INP de usuários reais ainda precisa ser acompanhado após a publicação.
+
+No mesmo teste, a primeira pintura ocorreu em 296 ms. As requisições da cena começaram em 310,5 ms e as de GSAP em 4,43 s durante a rolagem. O JS inicial somou 145.737 bytes gzip, o GSAP com ScrollTrigger 45.704 bytes e a cena 148.413 bytes (586.881 bytes minificados).

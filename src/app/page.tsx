@@ -1,50 +1,59 @@
+import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/sections/HeroSection";
+import ServicesSection from "@/components/sections/ServicesSection";
 import ProcessSection from "@/components/sections/ProcessSection";
-import { business, confirmedServices } from "@/data/paraiso";
+import LocationFaqSection, { SiteFooter } from "@/components/sections/LocationFaqSection";
+import FloatingContact from "@/components/FloatingContact";
+import { business } from "@/data/paraiso";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { env } from "@/lib/env";
 
+const title = `${business.name} | ${business.city}, AL`;
+const description = `Lavagem de carros, estofados e bancos de couro e vulcanização por dentro em ${business.city}. Todos os dias, das ${business.interval}. Peça orçamento no WhatsApp.`;
+const image = { url: new URL("/capa.png", env.siteUrl).href, width: 1200, height: 630, alt: title };
+
+export const metadata: Metadata = {
+  title, description,
+  alternates: { canonical: env.siteUrl },
+  openGraph: { type: "website", locale: "pt_BR", siteName: business.name, title, description, url: env.siteUrl, images: [image] },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
+};
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  name: business.name,
+  url: env.siteUrl,
+  image: image.url,
+  telephone: `+${business.number}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.street, addressLocality: business.city,
+    addressRegion: business.state, addressCountry: "BR",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: business.hours.days.map(day => `https://schema.org/${day}`),
+    opens: business.hours.opens, closes: business.hours.closes,
+  },
+};
+
 export default function Home() {
-  const highlight = confirmedServices.find(service => service.highlight);
+  const quote = buildWhatsAppUrl();
   return (
     <>
-      <SiteHeader quote={buildWhatsAppUrl()} />
-      <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-surface focus:p-3">Pular para o conteúdo</a>
+      <SiteHeader quote={quote} />
+      <main id="conteudo">
         <HeroSection />
-        <section id="servicos" className="border-t border-outline-variant">
-          <div className="shell py-section">
-            <h2 className="uppercase">Serviços</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {confirmedServices.map(service => (
-                <li key={service.id} className="flex flex-col rounded-card border border-outline-variant bg-surface-container p-5">
-                  <span className="font-mono text-xs text-on-surface-variant">{service.pricingNote}</span>
-                  <h3 className="my-3">{service.title}</h3>
-                  <p className="mb-4 text-small text-on-surface-variant">{service.summary}</p>
-                  <a className="mt-auto py-2 text-small font-bold text-primary-bright" href={buildWhatsAppUrl({ serviceSlug: service.slug })}>Pedir no WhatsApp ↗</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-        {highlight && (
-          <section id="diferencial" className="shell pb-section">
-            <div className="flex flex-wrap items-center justify-between gap-5 rounded-card border border-primary-container bg-[radial-gradient(ellipse_at_top_right,#410002,#111115)] p-6">
-              <div>
-                <p className="mb-2 font-mono text-small text-on-primary-container">Diferencial da casa</p>
-                <h2>Lavamos banco de couro e estofado</h2>
-              </div>
-              <a className="action bg-primary px-5 hover:bg-primary-deep" href={buildWhatsAppUrl({ serviceSlug: highlight.slug })}>Avaliar no WhatsApp</a>
-            </div>
-          </section>
-        )}
+        <ServicesSection />
         <ProcessSection />
-        <section id="localizacao" className="shell py-section">
-          <h2 className="uppercase">Localização</h2>
-          <address className="my-4 not-italic text-on-surface-variant">{business.address}</address>
-          <a className="action border border-outline-variant px-5" href={env.mapsUrl}>Abrir no mapa</a>
-        </section>
+        <LocationFaqSection />
       </main>
+      <FloatingContact href={quote} />
+      <SiteFooter />
     </>
   );
 }

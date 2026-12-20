@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { afterPaint } from "@/lib/afterPaint";
 import Wheel, { type WheelProps } from "./Wheel";
 import { processSteps } from "@/data/paraiso";
 
@@ -77,9 +78,15 @@ export default function ScrollWheel() {
       cleanup = () => { media.revert(); context.revert(); };
     }
 
-    // A lista continua disponível mesmo se o download falhar.
-    connect(process).catch(() => setPose(initial));
-    return () => { cancelled = true; cleanup?.(); };
+    // A lista já existe no HTML. Antecipamos o download apenas quando
+    // o visitante se aproxima da seção ou entra diretamente pela âncora.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      connect(process).catch(() => { if (!cancelled) setPose(initial); });
+    }, { rootMargin: "640px" });
+    const cancel = afterPaint(() => observer.observe(process));
+    return () => { cancelled = true; cancel(); observer.disconnect(); cleanup?.(); };
   }, []);
 
   return <Wheel {...pose} target={pose.stage === "hero" ? undefined : "process-wheel"} />;

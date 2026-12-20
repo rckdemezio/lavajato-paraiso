@@ -1,5 +1,6 @@
 "use client";
 
+import { afterPaint } from "@/lib/afterPaint";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -18,22 +19,20 @@ export default function Wheel(props: WheelProps) {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    let frame = 0;
+    let cancel: (() => void) | undefined;
     const check = () => {
-      cancelAnimationFrame(frame);
+      cancel?.();
       if (!motion.matches || !window.WebGL2RenderingContext) {
         setEnabled(false);
         return;
       }
       // Reserva uma pintura completa para o texto e os links antes de importar Three.
-      frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(() => setEnabled(true));
-      });
+      cancel = afterPaint(() => setEnabled(true));
     };
     check();
     motion.addEventListener("change", check);
     return () => {
-      cancelAnimationFrame(frame);
+      cancel?.();
       motion.removeEventListener("change", check);
     };
   }, []);

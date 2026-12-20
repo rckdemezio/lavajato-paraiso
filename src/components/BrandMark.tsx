@@ -1,10 +1,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { business } from "@/data/paraiso";
 
 export default function BrandMark({ emblem }: { emblem?: ReactNode }) {
   return (
-    <a href="#inicio" aria-label={business.name} className="flex items-center gap-2">
+    <a href="#inicio" className="flex items-center gap-2">
       {emblem ?? (
         <span className="relative size-9 overflow-hidden rounded-full border border-primary-bright bg-black sm:size-11">
           <Image src="/images/emblema.png" alt="" priority fill sizes="110px"

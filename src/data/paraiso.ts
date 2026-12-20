@@ -43,7 +43,7 @@ export interface Service {
   pricingNote: typeof policies.pricingNote;
 }
 
-function service(slug: string, details: Pick<Service, "category" | "title" | "summary" | "includes" | "confirmed" | "highlight">): Service {
+function service(slug: string, details: Pick<Service, "category" | "title" | "summary" | "includes" | "confirmed" | "highlight" | "estimatedTime">): Service {
   return { id: slug, slug, pricingNote: policies.pricingNote, estimatedTime: "", ...details };
 }
 
