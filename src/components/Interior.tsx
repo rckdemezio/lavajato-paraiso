@@ -12,15 +12,11 @@ const pairs = ["Painel", "Porta-copos"];
 // comparação mesmo com os diferentes ângulos das fotos do porta-copos.
 function Pair({ index, large = false }: { index: number; large?: boolean }) {
   return (
-    <span className="relative block aspect-[720/578] overflow-hidden rounded-card">
-      <Image src="/images/antes-depois/interior.jpeg" width={720} height={1280}
+    <span className="relative block aspect-[941/834] overflow-hidden rounded-card">
+      <Image src="/images/antes-depois/interior.png" width={941} height={1672}
         alt={`${pairs[index]} antes à esquerda e depois à direita`}
         sizes={large ? "(max-width: 760px) 94vw, 720px" : "(max-width: 767px) 92vw, 546px"}
-        className="absolute left-0 h-auto w-full" style={{
-          top: index ? "-112.2%" : "-5%",
-          // A junção da montagem tem um adesivo entre os dois pares.
-          maskImage: index ? "radial-gradient(ellipse 11% 2.4% at 48% 50%, transparent 94%, black 100%)" : undefined,
-        }} />
+        className="absolute left-0 h-auto w-full" style={{ top: index ? "-100.48%" : "0" }} />
     </span>
   );
 }

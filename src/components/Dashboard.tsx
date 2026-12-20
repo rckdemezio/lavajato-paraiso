@@ -42,7 +42,7 @@ function Diagram({ value }: { value: number }) {
   return (
     <div className="blueprint relative aspect-[4/3] w-full overflow-hidden rounded-card">
       <div className="absolute inset-y-0 left-[17.86%] w-[64.28%] overflow-hidden" style={{opacity: 1-scan*.84-open*.16}}>
-        <Image alt="Painel do carro após a limpeza" src="/images/antes-depois/interior.jpeg" width={720} height={1280}
+        <Image alt="Painel do carro após a limpeza" src="/images/antes-depois/interior.png" width={941} height={1672}
           className="absolute top-[-21.43%] right-0 h-auto w-[200%] max-w-none" sizes="(max-width: 700px) 128vw, 720px" />
       </div>
       <svg aria-hidden="true" className="absolute inset-0" viewBox="0 0 560 420" fill="none" stroke="#f5eeee" strokeWidth="1.6" strokeLinejoin="round">

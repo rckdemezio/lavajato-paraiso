@@ -108,7 +108,7 @@ No mesmo teste, a primeira pintura ocorreu em 296 ms. As requisições da cena c
 
 ## Sessão E — acabamento e fotos
 
-A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanha a rolagem e conserva a pinça fixa. Three aguarda a primeira pintura. GSAP carrega na aproximação da borracharia. Com movimento reduzido a roda fica estática. A fachada do mapa é uma textura CSS decorativa. Apenas o botão “Carregar Google Maps” cria o iframe, usando o endereço do cadastro. “Abrir no mapa” continua usando NEXT_PUBLIC_MAPS_URL quando configurada.
+A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanha a rolagem e conserva a pinça fixa. Three aguarda a primeira pintura e, no celular, a primeira interação ou rolagem. GSAP carrega na aproximação da borracharia. Com movimento reduzido a roda fica estática. A fachada do mapa é uma textura CSS decorativa. Apenas o botão “Carregar Google Maps” cria o iframe, usando o endereço do cadastro. “Abrir no mapa” continua usando NEXT_PUBLIC_MAPS_URL quando configurada.
 
 ### Como publicar fotos
 
@@ -116,14 +116,20 @@ A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanh
 - TODO_PREENCHER — Solicitar fotos autorizadas do local. Salvar em WebP em `public/images/galeria/`. Em `src/components/Photos.tsx`, adicionar ao vetor `gallery` um objeto por arquivo com `file` (nome com extensão) e `alt` (descrição fiel da imagem). A galeria só aparece em produção quando existe ao menos uma foto cadastrada e presente.
 - Os espaços marcados para teste aparecem somente com `npm run dev`. Depois de adicionar as imagens, refazer o build e conferir no desktop e no celular. Evitar colocar material não autorizado em `public`, pois os arquivos são acessíveis diretamente.
 
-A montagem autorizada do painel e do porta-copos fica em `public/images/antes-depois/interior.jpeg`. O componente `Interior.tsx` usa Next Image para entregar os dois pares em janelas separadas, com ampliação e troca pelo teclado. Os recortes de exibição pressupõem a composição original de 720 × 1280. Esta foto não comprova lavagem de bancos nem conserto de painel.
+A montagem autorizada do painel e do porta-copos fica em `public/images/antes-depois/interior.png`. O componente `Interior.tsx` usa Next Image para entregar os dois pares em janelas separadas, com ampliação e troca pelo teclado. Os recortes de exibição pressupõem a composição original de 941 × 1672. Esta foto não comprova lavagem de bancos nem conserto de painel.
 
 O botão “Explorar painel em 3D” carrega `Dashboard.tsx` sob demanda. A varredura parte do painel da foto e projeta camadas vetoriais em profundidade. A vista explodida é uma ilustração e não serve como orientação de desmontagem. Ao trocar a montagem, recalibre o enquadramento em `Interior.tsx` e os contornos do desenho em `Dashboard.tsx`. Com movimento reduzido a projeção abre na posição final e o controle manual continua disponível.
 
 As âncoras usam rolagem suave apenas quando o navegador permite movimento. No celular, teste o menu com Tab, Shift+Tab, Esc, clique fora e o botão de fechar. A classe `close-icon` também é usada nas ampliações da galeria de comparações.
 
-### Medição final da Sessão E
+### Medição da Sessão E antes da troca de imagem e da animação de entrada
 
 Lighthouse mobile local, build de produção. Desempenho de 91, 97 e 98 nas três execuções válidas, mediana 97. Acessibilidade e SEO de 100 nas três. LCP mediano de 1,84 s e CLS de 0. Uma execução sem CSS e JavaScript por indisponibilidade dos arquivos foi descartada e repetida com uma cópia isolada do build. A auditoria de navegação não mede INP.
 
 A roda e o runtime somaram 587.346 bytes minificados (148.571 bytes gzip). O módulo da vista explodida carrega ao abrir o painel e soma 5.031 bytes minificados (2.261 bytes gzip).
+
+Na abertura, o pneu em SVG ocupa somente a área da roda. No celular o indicador dá lugar ao WebP após 850 ms e o primeiro gesto ativa a roda 3D. No desktop o primeiro quadro 3D dispara a transição, com saída automática em cerca de dois segundos se WebGL ou JavaScript falharem. O texto e os links permanecem disponíveis. A opção de movimento reduzido omite o indicador animado e mantém o WebP.
+
+### Medição com a nova montagem e o pneu de abertura
+
+Lighthouse mobile no build de produção local, três execuções. Desempenho 96, 100 e 99 (mediana 99), acessibilidade e SEO 100 nas três, LCP mediano 1,89 s e CLS 0. No celular, o custo do WebGL ocorre após o primeiro gesto e fica fora da auditoria inicial de navegação.

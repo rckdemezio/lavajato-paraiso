@@ -30,6 +30,20 @@ export default function HeroSection() {
       </div>
       <div className="dial order-first mx-auto w-full max-w-[min(40svh,400px)] lg:order-last lg:max-w-none">
         <ScrollWheel />
+        {/* O SVG já vem no HTML e não depende do download de Three ou do WebP. */}
+        <div className="wheel-loader" aria-hidden="true">
+          <svg viewBox="-52 -52 104 104" width="100" height="100" fill="none">
+            <circle r="48" stroke="#45454b" strokeWidth="5" strokeDasharray="4 2"/>
+            <circle r="41" stroke="#18181d" strokeWidth="10"/>
+            <circle r="35" stroke="#ef4444" strokeWidth="2"/>
+            {[0,72,144,216,288].map(angle => (
+              <path key={angle} transform={`rotate(${angle})`} d="M-4 -7 -12 -31 -8 -33 0 -17 8 -33 12 -31 4 -7Z" fill="#dedee4"/>
+            ))}
+            <circle r="9" fill="#18181d" stroke="#aaaab0" strokeWidth="2"/>
+            <circle r="4" fill="#ef4444"/>
+          </svg>
+          <span>Carregando</span>
+        </div>
       </div>
     </section>
   );

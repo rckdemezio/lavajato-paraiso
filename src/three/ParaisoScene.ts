@@ -65,6 +65,7 @@ export class ParaisoScene implements ParaisoSceneApi {
   private foam = bubbles();
   private rotor = new T.Group();
   private rotation = 0;
+  private scrollRotation = 0;
   private studio = new T.DirectionalLight(0xfff6ed, 3.1);
   private target = new T.Vector3(...poses.hero);
   private pose = this.target.clone();
@@ -155,7 +156,10 @@ export class ParaisoScene implements ParaisoSceneApi {
     this.time += dt;
     // Amortecimento independente da taxa de quadros evita saltos ao inverter o scroll.
     const blend = 1 - Math.exp(-6 * dt);
-    this.rotor.rotation.z += (this.rotation - this.rotor.rotation.z) * blend;
+    // Uma volta com desaceleração, somada ao scroll para não travar a interação.
+    this.scrollRotation += (this.rotation - this.scrollRotation) * blend;
+    const intro = Math.max(0, 1 - this.time / 1.55);
+    this.rotor.rotation.z = this.scrollRotation + Math.PI * 2 * intro ** 2;
     this.pose.lerp(this.target, blend);
     const { x, y, z } = this.pose;
     this.camera.position.setFromSphericalCoords(z / Math.min(1, this.camera.aspect), Math.PI/2 - y, x);

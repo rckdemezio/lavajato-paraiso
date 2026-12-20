@@ -20,6 +20,15 @@ export default function Wheel(props: WheelProps) {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let cancel: (() => void) | undefined;
+    const events = ["touchstart", "pointerdown", "scroll", "keydown", "wheel"];
+    // Em telas menores, o WebP cobre a fase de leitura sem disputar CPU
+    // com a hidratação. A página de diagnóstico ainda inicia imediatamente.
+    let requested = !document.getElementById("inicio") || window.innerWidth >= 768 || window.scrollY > 0;
+    const activate = () => {
+      requested = true;
+      for (const name of events) window.removeEventListener(name, activate);
+      if (motion.matches && window.WebGL2RenderingContext) setEnabled(true);
+    };
     const check = () => {
       cancel?.();
       if (!motion.matches || !window.WebGL2RenderingContext) {
@@ -27,12 +36,16 @@ export default function Wheel(props: WheelProps) {
         return;
       }
       // Reserva uma pintura completa para o texto e os links antes de importar Three.
-      cancel = afterPaint(() => setEnabled(true));
+      cancel = afterPaint(() => {
+        if (requested || window.scrollY > 0) activate();
+        else for (const name of events) window.addEventListener(name, activate, { passive: true });
+      });
     };
     check();
     motion.addEventListener("change", check);
     return () => {
       cancel?.();
+      for (const name of events) window.removeEventListener(name, activate);
       motion.removeEventListener("change", check);
     };
   }, []);

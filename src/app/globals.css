@@ -205,3 +205,22 @@ main { overflow: clip; }
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto !important; }
 }
+
+.wheel-loader { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .wheel-loader {
+    position:absolute; inset:0; pointer-events:none; display:grid;
+    justify-items:center; align-content:center; gap:14px;
+    background:radial-gradient(closest-side,#240709,#09090b 96%);
+    font:500 .75rem var(--fira),monospace; text-transform:uppercase; letter-spacing:.14em;
+    /* Sem JS ou WebGL, a foto reaparece mesmo que o primeiro quadro nunca chegue. */
+    animation:loader-exit 240ms 1.8s ease-out forwards;
+    transition:opacity 240ms ease-out 450ms;
+  }
+  .wheel-loader svg {animation:orbit .85s linear 3}
+  @media (max-width:767px) {
+    .wheel-loader { animation-delay:.85s; }
+  }
+  body:has(canvas[data-triangles]) .wheel-loader { opacity:0; }
+  @keyframes loader-exit {to {opacity:0;visibility:hidden}}
+}
