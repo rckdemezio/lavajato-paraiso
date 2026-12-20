@@ -6,7 +6,7 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import ProcessSection from "@/components/sections/ProcessSection";
 import LocationFaqSection, { SiteFooter } from "@/components/sections/LocationFaqSection";
 import FloatingContact from "@/components/FloatingContact";
-import { business } from "@/data/paraiso";
+import { business, confirmedServices } from "@/data/paraiso";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { env } from "@/lib/env";
 
@@ -25,6 +25,15 @@ const schema = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
   name: business.name,
+  description,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Serviços de lava jato e borracharia",
+    itemListElement: confirmedServices.map(service => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service.title, description: service.summary },
+    })),
+  },
   url: env.siteUrl,
   image: image.url,
   telephone: `+${business.number}`,
