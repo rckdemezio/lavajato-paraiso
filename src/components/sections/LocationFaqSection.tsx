@@ -61,6 +61,14 @@ export function SiteFooter() {
           </a>
         </div>
       </div>
+      <div className="border-t border-outline-variant">
+        <div className="shell py-4 text-center text-xs text-on-surface-variant">
+          Desenvolvido por{" "}
+          <a href="https://github.com/rckdemezio" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2">
+            Henrique Demézio
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }
