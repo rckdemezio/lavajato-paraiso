@@ -105,3 +105,25 @@ Build local de produção, Lighthouse 13.9.1 mobile, três execuções independe
 O relatório de navegação não forneceu INP. Em uma sessão separada de Chrome com largura de 390 px, WebGL por software e cinco interações automatizadas (menu, Esc e três perguntas), a biblioteca web-vitals mediu **192 ms**. O INP de usuários reais ainda precisa ser acompanhado após a publicação.
 
 No mesmo teste, a primeira pintura ocorreu em 296 ms. As requisições da cena começaram em 310,5 ms e as de GSAP em 4,43 s durante a rolagem. O JS inicial somou 145.737 bytes gzip, o GSAP com ScrollTrigger 45.704 bytes e a cena 148.413 bytes (586.881 bytes minificados).
+
+## Sessão E — acabamento e fotos
+
+A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanha a rolagem e conserva a pinça fixa. Three aguarda a primeira pintura. GSAP carrega na aproximação da borracharia. Com movimento reduzido a roda fica estática. A fachada do mapa é uma textura CSS decorativa. Apenas o botão “Carregar Google Maps” cria o iframe, usando o endereço do cadastro. “Abrir no mapa” continua usando NEXT_PUBLIC_MAPS_URL quando configurada.
+
+### Como publicar fotos
+
+- TODO_PREENCHER — Solicitar ao dono fotos autorizadas de uma mesma lavagem, antes e depois, com enquadramento equivalente. Salvar em `public/images/antes-depois/antes.webp` e `public/images/antes-depois/depois.webp`. Usar a mesma proporção, de preferência 4:3. Sem o par completo, a produção usa uma ilustração de banco. Com o par completo o controle aceita arraste, toque e setas do teclado.
+- TODO_PREENCHER — Solicitar fotos autorizadas do local. Salvar em WebP em `public/images/galeria/`. Em `src/components/Photos.tsx`, adicionar ao vetor `gallery` um objeto por arquivo com `file` (nome com extensão) e `alt` (descrição fiel da imagem). A galeria só aparece em produção quando existe ao menos uma foto cadastrada e presente.
+- Os espaços marcados para teste aparecem somente com `npm run dev`. Depois de adicionar as imagens, refazer o build e conferir no desktop e no celular. Evitar colocar material não autorizado em `public`, pois os arquivos são acessíveis diretamente.
+
+A montagem autorizada do painel e do porta-copos fica em `public/images/antes-depois/interior.jpeg`. O componente `Interior.tsx` usa Next Image para entregar os dois pares em janelas separadas, com ampliação e troca pelo teclado. Os recortes de exibição pressupõem a composição original de 720 × 1280. Esta foto não comprova lavagem de bancos nem conserto de painel.
+
+O botão “Explorar painel em 3D” carrega `Dashboard.tsx` sob demanda. A varredura parte do painel da foto e projeta camadas vetoriais em profundidade. A vista explodida é uma ilustração e não serve como orientação de desmontagem. Ao trocar a montagem, recalibre o enquadramento em `Interior.tsx` e os contornos do desenho em `Dashboard.tsx`. Com movimento reduzido a projeção abre na posição final e o controle manual continua disponível.
+
+As âncoras usam rolagem suave apenas quando o navegador permite movimento. No celular, teste o menu com Tab, Shift+Tab, Esc, clique fora e o botão de fechar. A classe `close-icon` também é usada nas ampliações da galeria de comparações.
+
+### Medição final da Sessão E
+
+Lighthouse mobile local, build de produção. Desempenho de 91, 97 e 98 nas três execuções válidas, mediana 97. Acessibilidade e SEO de 100 nas três. LCP mediano de 1,84 s e CLS de 0. Uma execução sem CSS e JavaScript por indisponibilidade dos arquivos foi descartada e repetida com uma cópia isolada do build. A auditoria de navegação não mede INP.
+
+A roda e o runtime somaram 587.346 bytes minificados (148.571 bytes gzip). O módulo da vista explodida carrega ao abrir o painel e soma 5.031 bytes minificados (2.261 bytes gzip).

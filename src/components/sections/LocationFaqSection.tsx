@@ -9,6 +9,7 @@ import { business } from "@/data/paraiso";
 import { env } from "@/lib/env";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import Faq from "../Faq";
+import Map from "../Map";
 
 function Details() {
   return (
@@ -25,6 +26,7 @@ export default function LocationFaqSection() {
       <section id="localizacao" aria-labelledby="onde">
         <h2 id="onde" className="mb-5 uppercase">Localização</h2>
         <Details />
+        <Map />
         <div className="mt-6 flex flex-wrap gap-3">
           <a className="action bg-primary px-5 hover:bg-primary-deep" href={env.mapsUrl}>Abrir no mapa</a>
           <a className="action gap-2 border border-outline-variant bg-surface-container px-5 hover:bg-surface-container-high" href={`tel:+${business.number}`}>Ligar <span className="font-mono text-xs">{business.phone}</span></a>

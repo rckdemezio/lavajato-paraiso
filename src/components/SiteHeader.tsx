@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import CloseButton from "./CloseButton";
 import BrandMark from "./BrandMark";
 
 const links = [
@@ -11,9 +12,11 @@ const links = [
 function Navigation({ close }: { close?: () => void }) {
   return (
     <nav aria-label="Navegação principal" className="flex flex-col gap-1 lg:flex-row lg:gap-7">
-      {links.map(([id, label]) => (
-        <a key={id} href={`#${id}`} onClick={close} className="py-3 text-small font-medium hover:text-primary-bright">
+      {links.map(([id, label], index) => (
+        <a key={id} href={`#${id}`} onClick={close} className="nav-link relative flex items-center gap-4 py-3 text-small font-medium">
+          {close && <span aria-hidden="true" className="font-mono text-xs text-primary-bright">0{index+1}</span>}
           {label}
+          {close && <span aria-hidden="true" className="ml-auto text-lg">↘</span>}
         </a>
       ))}
     </nav>
@@ -40,16 +43,19 @@ export default function SiteHeader({ quote }: { quote: string }) {
           <a href={quote} className="action bg-primary px-2 text-xs hover:bg-primary-deep sm:px-5 sm:text-small">Pedir orçamento</a>
           <button type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded={open}
             onClick={(event) => { event.currentTarget.focus(); dialog.current?.showModal(); setOpen(true); }}
-            className="grid size-11 cursor-pointer place-items-center rounded-button border border-outline-variant bg-surface-container lg:hidden">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.6">
-              <path d="M2 5h16M2 10h16M2 15h16" />
-            </svg>
+            className="burger grid size-11 cursor-pointer place-content-center gap-[5px] rounded-button border border-outline-variant bg-surface-container lg:hidden">
+            <span /><span /><span />
           </button>
         </div>
       </div>
       {/* showModal torna o fundo inerte e restaura o foco no acionador ao fechar com Esc. */}
       <dialog ref={dialog} id="menu" aria-label="Menu" onClose={() => setOpen(false)}
-        className="m-auto w-80 rounded-card border border-outline-variant bg-surface-container p-6 text-white backdrop:bg-black/80"
+        className="drawer m-0 ml-auto max-h-none w-[min(92vw,390px)] max-w-none rounded-bl-3xl border border-outline-variant bg-surface p-6 text-white backdrop:bg-black/75"
+        onClick={event => {
+          if (event.target !== event.currentTarget) return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientY > rect.bottom) dialog.current?.close();
+        }}
         onKeyDown={(event) => {
           if (event.key !== "Tab") return;
           const items = event.currentTarget.querySelectorAll<HTMLElement>("button, a");
@@ -59,8 +65,12 @@ export default function SiteHeader({ quote }: { quote: string }) {
             (event.shiftKey ? last : first).focus();
           }
         }}>
-        <button className="mb-3 min-h-11 cursor-pointer font-bold" onClick={() => dialog.current?.close()}>Fechar menu ×</button>
+        <div className="mb-5 flex items-center justify-between">
+          <span className="kicker !mb-0">Paraíso</span>
+          <CloseButton label="Fechar menu" onClick={() => dialog.current?.close()} />
+        </div>
         <Navigation close={() => dialog.current?.close()} />
+        <a className="action mt-6 w-full gap-3 bg-primary" href={quote}>Pedir orçamento <span aria-hidden="true">↗</span></a>
       </dialog>
     </header>
   );

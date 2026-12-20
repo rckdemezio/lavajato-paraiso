@@ -46,7 +46,16 @@ export default function WheelRuntime({ stage, progress, target }: WheelProps) {
   }, [target]);
 
   useEffect(() => {
-    active.current?.setStage(stage, progress);
+    const hero = host.current?.closest("#inicio");
+    if (!hero || stage !== "hero") {
+      active.current?.setStage(stage, progress);
+      return;
+    }
+    // Apenas muda o alvo da câmera. O loop da cena interpola no próximo quadro.
+    const rotate = () => active.current?.setStage("hero", window.scrollY / (window.innerHeight * .56));
+    rotate();
+    window.addEventListener("scroll", rotate, { passive: true });
+    return () => window.removeEventListener("scroll", rotate);
   }, [stage, progress]);
 
   return <div ref={host} className="absolute inset-0" />;

@@ -7,7 +7,7 @@ export default function FloatingContact({ href }: { href: string }) {
   useEffect(() => {
     const button = link.current;
     if (!button) return;
-    const obstacles = Array.from(document.querySelectorAll("main a, main button, main h1, main h2, main h3, main h4, main p, main address, main li span, footer"));
+    const obstacles = Array.from(document.querySelectorAll("main a, main input, main iframe, main button, main h1, main h2, main h3, main h4, main p, main address, main li span, footer"));
     let frame = 0;
     function check() {
       if (!button) return;

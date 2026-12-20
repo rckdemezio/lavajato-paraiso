@@ -10,8 +10,8 @@ import ScrollWheel from "../ScrollWheel";
 
 export default function HeroSection() {
   return (
-    <section id="inicio" aria-labelledby="titulo" className="shell grid items-center gap-4 pb-section lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:py-section">
-      <div>
+    <section id="inicio" aria-labelledby="titulo" className="hero shell grid items-center gap-4 pb-section lg:grid-cols-[.96fr_1.04fr] lg:py-section">
+      <div className="relative z-10">
         <p className="mb-4 flex items-center gap-2 font-mono text-xs text-on-surface-variant sm:text-small">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-primary-bright">
             <circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>
@@ -28,7 +28,7 @@ export default function HeroSection() {
           <a href="#servicos" className="action border border-outline-variant bg-surface-container px-5 hover:bg-surface-container-high">Ver serviços</a>
         </div>
       </div>
-      <div className="order-first mx-auto w-full max-w-[min(40svh,400px)] lg:order-last lg:max-w-none">
+      <div className="dial order-first mx-auto w-full max-w-[min(40svh,400px)] lg:order-last lg:max-w-none">
         <ScrollWheel />
       </div>
     </section>

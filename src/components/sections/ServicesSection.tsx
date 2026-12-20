@@ -4,6 +4,9 @@
  * Estado/Fallback: HTML estático, sem tempo ou destaque quando ausentes.
  * Manutenção: associar novos desenhos ao slug e preservar o filtro de confirmação.
  */
+import Image from "next/image";
+import { Upholstery } from "../Photos";
+import Interior from "../Interior";
 import { confirmedServices } from "@/data/paraiso";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -16,52 +19,73 @@ const icons: Record<string, string> = {
 
 export default function ServicesSection() {
   const highlight = confirmedServices.find(service => service.highlight);
+  const wash = confirmedServices.filter(item => item.category === "lava-jato");
+  const repairs = confirmedServices.filter(item => item.category === "borracharia");
+  const notice = <p className="text-small text-on-surface-variant">Orçamento na avaliação, sem compromisso</p>;
   return (
-    <section id="servicos" aria-labelledby="catalogo" className="border-t border-outline-variant">
-      <div className="shell py-section">
-        <h2 id="catalogo" className="mb-7 uppercase">Serviços</h2>
-        <div className="grid gap-6 lg:grid-cols-4 lg:gap-4">
-          {(["lava-jato", "borracharia"] as const).map(category => {
-            const items = confirmedServices.filter(item => item.category === category);
-            const wash = category === "lava-jato";
-            return items.length > 0 && (
-              <div key={category} className={wash ? "flex flex-col lg:col-span-3" : "flex flex-col"}>
-                <h3 className="mb-4 flex items-center gap-4 after:h-px after:grow after:bg-outline-variant">
-                  {wash ? "Lava Jato" : "Borracharia"}
-                </h3>
-                <ul className={wash ? "grid grow gap-4 md:grid-cols-3" : "grid grow gap-4"}>
-                  {items.map(item => (
-                    <li key={item.id} className={`flex flex-col rounded-card border bg-surface-container p-5 ${item.highlight ? "feature" : "border-outline-variant"}`}>
-                      <div className="mb-5 flex items-center justify-between">
-                        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinejoin="round" strokeLinecap="round" className="text-primary-bright">
-                          <path d={icons[item.slug] ?? icons["lavagem-simples"]} />
-                        </svg>
-                        {item.highlight && <span className="rounded-badge bg-primary-container px-2 py-1 text-xs text-on-primary-container">Diferencial</span>}
-                      </div>
-                      <h4 className="font-display text-xl leading-6 font-bold">{item.title}</h4>
-                      <p className="mt-2 mb-5 text-small text-on-surface-variant">{item.summary}</p>
-                      {item.estimatedTime && <p className="mb-3 font-mono text-small">{item.estimatedTime}</p>}
-                      <span className="mt-auto self-start rounded-full border border-outline-variant bg-surface-container-high px-3 py-1 text-xs text-on-surface-variant">{item.pricingNote}</span>
-                      <a className="action mt-4 border border-outline-variant bg-surface-container-high hover:bg-primary" href={buildWhatsAppUrl({ serviceSlug: item.slug })}>
-                        Pedir no WhatsApp<span className="sr-only"> para {item.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-        {highlight && (
-          <div id="diferencial" className="feature mt-section flex flex-wrap items-center justify-between gap-5 rounded-card border p-6 md:p-9">
-            <div>
-              <p className="mb-2 font-mono text-small text-on-primary-container">Diferencial da casa</p>
-              <h3 className="text-headline-lg">Lavamos banco de couro e estofado</h3>
-            </div>
-            <a className="action bg-primary px-5 hover:bg-primary-deep" href={buildWhatsAppUrl({ serviceSlug: highlight.slug })}>Avaliar no WhatsApp</a>
-          </div>
-        )}
+    <>
+      <div className="stripe">
+        <ul className="shell flex flex-wrap justify-between gap-3 py-5 font-mono text-xs uppercase sm:text-small">
+          {["Palmeira dos Índios • AL", "Segunda a domingo", "Lava Jato e Borracharia"].map(fact =>
+            <li key={fact} className="flex items-center gap-3"><span aria-hidden="true" className="text-primary-bright">✦</span>{fact}</li>)}
+        </ul>
       </div>
-    </section>
+      <section id="servicos" className="shell py-16">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+          <h2 className="display"><span className="kicker">Serviços</span>Lava Jato</h2>
+          {notice}
+        </div>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {wash.map(item => (
+            <li key={item.id} className={`wash flex flex-col rounded-card border bg-surface-container p-6 ${item.highlight ? "feature" : "border-outline-variant"}`}>
+              <div className="mb-6 flex items-center justify-between">
+                <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinejoin="round" strokeLinecap="round" className="text-primary-bright">
+                  <path d={icons[item.slug] ?? icons["lavagem-simples"]} />
+                </svg>
+                {item.highlight && <span className="rounded-badge bg-primary-container px-2 py-1 text-xs text-on-primary-container">Diferencial</span>}
+              </div>
+              <h3>{item.title}</h3>
+              <p className="mt-2 mb-5 text-on-surface-variant">{item.summary}</p>
+              {item.estimatedTime && <p className="mb-3 font-mono text-small">{item.estimatedTime}</p>}
+              <a className="quote mt-auto" href={buildWhatsAppUrl({ serviceSlug: item.slug })}>
+                Pedir no WhatsApp<span className="sr-only"> para {item.title}</span><span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Interior />
+      {highlight && (
+        <section id="diferencial" className="feature border-y">
+          <div className="shell grid items-center gap-8 py-12 md:grid-cols-2">
+            <div>
+              <h2 className="display"><span className="kicker">Diferencial da casa</span>Lavamos banco de couro e estofado</h2>
+              <p className="my-5 text-on-surface-variant">Peça uma avaliação presencialmente ou pelo WhatsApp.</p>
+              <a className="action bg-primary px-5 hover:bg-primary-deep" href={buildWhatsAppUrl({ serviceSlug: highlight.slug })}>Avaliar no WhatsApp</a>
+            </div>
+            <Upholstery />
+          </div>
+        </section>
+      )}
+      {repairs.length > 0 && (
+        <section id="borracharia" className="shell grid items-center gap-5 py-12 md:grid-cols-2">
+          <div id="tire-wheel" aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[460px]">
+            <Image src="/images/roda.webp" alt="" fill unoptimized sizes="(min-width:768px) 460px, 100vw"/>
+          </div>
+          <div>
+            <h2 className="kicker">Borracharia</h2>
+            {repairs.map(item => (
+              <div key={item.id}>
+                <h3 className="display">{item.title}</h3>
+                <p className="mt-4 mb-2">{item.summary}</p>
+                {item.estimatedTime && <p>{item.estimatedTime}</p>}
+                <a className="quote" href={buildWhatsAppUrl({ serviceSlug: item.slug })}>Pedir no WhatsApp<span className="sr-only"> para {item.title}</span><span aria-hidden="true">↗</span></a>
+              </div>
+            ))}
+            {notice}
+          </div>
+        </section>
+      )}
+    </>
   );
 }

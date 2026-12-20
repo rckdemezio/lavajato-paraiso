@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Gallery } from "@/components/Photos";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/sections/HeroSection";
 import ServicesSection from "@/components/sections/ServicesSection";
@@ -50,6 +51,7 @@ export default function Home() {
         <HeroSection />
         <ServicesSection />
         <ProcessSection />
+        <Gallery />
         <LocationFaqSection />
       </main>
       <FloatingContact href={quote} />

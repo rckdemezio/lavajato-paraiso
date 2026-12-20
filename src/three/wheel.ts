@@ -2,7 +2,7 @@ import * as T from "three";
 
 /** Cada roda pertence a uma cena. Os lotes repetidos compartilham geometria
  * e material, liberados uma única vez pela cena ao sair da página. */
-export function buildWheel(root: T.Group) {
+export function buildWheel(root: T.Group, fixed: T.Group) {
   const paint = (color: number, specular: number, shininess: number) =>
     new T.MeshPhongMaterial({ color, specular, shininess });
   const rubber = paint(0x19191e, 0x17171a, 16);
@@ -72,9 +72,10 @@ export function buildWheel(root: T.Group) {
   }
   const caliper = [[.87,-.34],[1.09,-.48],[1.2,-.39],[1.28,-.19],
     [1.28,.2],[1.19,.41],[1.07,.46],[.87,.29]];
-  add(bevel(caliper,.18,.055),red,.095);
+  // A pinça fica presa à suspensão enquanto a roda e o disco giram.
+  fixed.add(add(bevel(caliper,.18,.055),red,.095));
   for (const y of [-.21,0,.21]) {
-    add(new T.BoxGeometry(.26,.03,.02).translate(1.08,y,0),red,.336);
+    fixed.add(add(new T.BoxGeometry(.26,.03,.02).translate(1.08,y,0),red,.336));
   }
 
   // A inclinação dos raios mantém a pinça livre atrás da face da roda.

@@ -25,37 +25,43 @@ export default function ScrollWheel() {
           const list = section.querySelector("ol")!;
           const steps = list.querySelectorAll("li");
           section.classList.add("interactive");
-          // Um intervalo contínuo também cobre saltos por âncora e rolagem reversa.
-          // O limite inferior mantém a última etapa acessível em telas altas.
-          let readingStart = 0;
-          let readingEnd = 1;
-          function update(trigger: { progress: number }) {
-            if (trigger.progress === 0) {
+          const tire = document.getElementById("borracharia");
+
+          // Um único relógio de rolagem evita que gatilhos concorrentes mudem
+          // o destino do canvas na volta para o topo ou em saltos por âncora.
+          let start = 0, end = 1, handoff = 0, tireStart = 0;
+          function update() {
+            const y = window.scrollY;
+            const clamp = gsap.utils.clamp(0, 1);
+            let current = -1;
+            if (y >= handoff) {
+              const scaled = clamp((y - start) / (end - start)) * steps.length;
+              current = Math.min(Math.floor(scaled), steps.length - 1);
+              setPose({ stage: processSteps[current].stage, progress: scaled - current, target: "process-wheel" });
+            } else if (tire && y >= tireStart) {
+              setPose({ stage: "tire", progress: clamp((y - tireStart) / Math.max(1, handoff - tireStart)), target: "tire-wheel" });
+            } else {
               setPose(initial);
-              steps.forEach(step => step.removeAttribute("aria-current"));
-              return;
             }
-            const position = (window.scrollY - readingStart) / (readingEnd - readingStart);
-            const scaled = gsap.utils.clamp(0, 1, position) * steps.length;
-            const index = Math.min(Math.floor(scaled), steps.length - 1);
             steps.forEach((step, i) => {
-              if (i === index) step.setAttribute("aria-current", "step");
+              if (i === current) step.setAttribute("aria-current", "step");
               else step.removeAttribute("aria-current");
             });
-            setPose({ stage: processSteps[index].stage, progress: scaled - index });
           }
           ScrollTrigger.create({
-            trigger: section, start: "top 95%", end: "clamp(bottom 25%)",
-            onUpdate: update,
+            start: 0, end: "max", onUpdate: update,
             onRefresh(trigger) {
-              // No celular a roda ocupa o alto da tela. A linha de leitura
-              // fica abaixo dela, enquanto no desktop fica ao centro.
-              const line = window.innerHeight * (window.innerWidth < 768 ? .66 : .51);
-              readingStart = list.getBoundingClientRect().top + window.scrollY - line;
-              readingEnd = Math.max(readingStart + 1,
-                Math.min(readingStart + list.offsetHeight, trigger.end));
-              update(trigger);
+              const height = window.innerHeight;
+              tireStart = (tire?.offsetTop ?? 0) - height;
+              handoff = section.offsetTop - height * .63;
+              start = window.innerWidth < 768 ? section.offsetTop - 110 : list.getBoundingClientRect().top + window.scrollY - height * .51;
+              end = Math.max(start + 1, Math.min(start + list.offsetHeight, trigger.end));
+              update();
             },
+          });
+          gsap.fromTo(section.querySelector("h2"), { x: -24 }, {
+            x: 0, ease: "none",
+            scrollTrigger: { trigger: section, start: "top bottom", end: "top 65%", scrub: true },
           });
           let frame = 0;
           const resize = () => {
@@ -78,16 +84,15 @@ export default function ScrollWheel() {
       cleanup = () => { media.revert(); context.revert(); };
     }
 
-    // A lista já existe no HTML. Antecipamos o download apenas quando
-    // o visitante se aproxima da seção ou entra diretamente pela âncora.
+    // A roda do hero já responde à rolagem sem carregar a biblioteca.
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       connect(process).catch(() => { if (!cancelled) setPose(initial); });
     }, { rootMargin: "640px" });
-    const cancel = afterPaint(() => observer.observe(process));
+    const cancel = afterPaint(() => observer.observe(document.getElementById("borracharia") ?? process));
     return () => { cancelled = true; cancel(); observer.disconnect(); cleanup?.(); };
   }, []);
 
-  return <Wheel {...pose} target={pose.stage === "hero" ? undefined : "process-wheel"} />;
+  return <Wheel {...pose} />;
 }

@@ -63,7 +63,9 @@ export class ParaisoScene implements ParaisoSceneApi {
   private world = new T.Scene();
   private camera = new T.PerspectiveCamera(42, 1, .1, 24);
   private foam = bubbles();
-  private studio = new T.DirectionalLight(0xfff6ed, 2.3);
+  private rotor = new T.Group();
+  private rotation = 0;
+  private studio = new T.DirectionalLight(0xfff6ed, 3.1);
   private target = new T.Vector3(...poses.hero);
   private pose = this.target.clone();
   private stage: SceneStage = "hero";
@@ -86,7 +88,8 @@ export class ParaisoScene implements ParaisoSceneApi {
     this.renderer = new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
     const wheel = new T.Group();
     this.world.add(wheel, this.foam.cloud, this.studio, new T.HemisphereLight(0xe4eeff, 0x716572, 1.25));
-    buildWheel(wheel);
+    wheel.add(this.rotor);
+    buildWheel(this.rotor, wheel);
     const rim = new T.DirectionalLight(0xff1822, 3.8);
     rim.position.set(-4, 1, -2);
     const fill = new T.DirectionalLight(0xc4dbff, 1.5);
@@ -108,7 +111,9 @@ export class ParaisoScene implements ParaisoSceneApi {
     const p = Number.isFinite(progress) ? T.MathUtils.clamp(progress, 0, 1) : 0;
     this.stage = stage;
     const [angle, elevation, distance] = poses[stage];
-    this.target.set(angle + .18 * p, elevation, distance - .52 * p);
+    this.rotation = stage === "hero" ? -4.6 * p : stage === "tire" ? -1.4 * p : 0;
+    // No início da descida, a câmera passa da lateral à face do aro.
+    this.target.set(angle + (stage === "hero" ? .84 : .18) * p, elevation, distance - .52 * p);
   }
 
   pause() { this.paused = true; this.sync(); }
@@ -150,13 +155,14 @@ export class ParaisoScene implements ParaisoSceneApi {
     this.time += dt;
     // Amortecimento independente da taxa de quadros evita saltos ao inverter o scroll.
     const blend = 1 - Math.exp(-6 * dt);
+    this.rotor.rotation.z += (this.rotation - this.rotor.rotation.z) * blend;
     this.pose.lerp(this.target, blend);
     const { x, y, z } = this.pose;
     this.camera.position.setFromSphericalCoords(z / Math.min(1, this.camera.aspect), Math.PI/2 - y, x);
     this.camera.lookAt(0, 0, 0);
     this.opacity += (Number(this.stage === "foam") - this.opacity) * blend;
     this.foam.update(this.time, this.opacity);
-    this.studio.position.set(1 + 3 * Math.sin(this.time * .55), 4, 3);
+    this.studio.position.set(1 + 3 * Math.sin(this.time * .55 + this.rotor.rotation.z), 4, 3);
     renderer.render(this.world, this.camera);
     const canvas = renderer.domElement;
     if (!canvas.dataset.triangles) {
