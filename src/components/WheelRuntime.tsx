@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 import { ParaisoScene } from "@/three/ParaisoScene";
 import type { WheelProps } from "./Wheel";
 
-export default function WheelRuntime({ stage, progress }: WheelProps) {
+export default function WheelRuntime({ stage, progress, target }: WheelProps) {
   const host = useRef<HTMLDivElement>(null);
+  const surface = useRef<HTMLCanvasElement | null>(null);
   const active = useRef<ParaisoScene | null>(null);
 
   useEffect(() => {
@@ -18,6 +19,7 @@ export default function WheelRuntime({ stage, progress }: WheelProps) {
     const scene = new ParaisoScene();
     function release() {
       canvas.removeEventListener("webglcontextlost", release);
+      surface.current = null;
       active.current = null;
       scene.dispose();
       canvas.remove();
@@ -26,12 +28,22 @@ export default function WheelRuntime({ stage, progress }: WheelProps) {
       slot.append(canvas);
       canvas.addEventListener("webglcontextlost", release);
       scene.init(canvas);
+      if (canvas.isConnected) surface.current = canvas;
       active.current = scene;
       return release;
     } catch {
       release();
     }
   }, []);
+
+  useEffect(() => {
+    // Mover o próprio nó preserva o contexto WebGL e os observadores da cena.
+    const slot = target ? document.getElementById(target) : host.current;
+    if (slot && surface.current) {
+      slot.append(surface.current);
+      active.current?.resize();
+    }
+  }, [target]);
 
   useEffect(() => {
     active.current?.setStage(stage, progress);

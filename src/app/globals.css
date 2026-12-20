@@ -56,3 +56,38 @@
     }
   }
 }
+
+@layer base {
+  html { scroll-padding-top: 96px; }
+  html:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1200px] px-gutter sm:px-8; }
+  .action { @apply inline-flex min-h-12 items-center justify-center rounded-button text-small font-bold; }
+  #process-wheel { display: none; }
+
+  /* O espaço da cena só é reservado com WebGL ativo. A lista simples
+     mantém a mesma ordem sem canvas ou com movimento reduzido. */
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(canvas) .interactive {
+      .steps { display: grid; gap: 1rem; }
+      #process-wheel {
+        display: block;
+        position: sticky;
+        top: 81px;
+        z-index: 1;
+        height: min(29svh, 75vw);
+        background: radial-gradient(closest-side, #93000b77, transparent), var(--color-surface-container-low);
+      }
+      #process-wheel canvas { aspect-ratio: 1; width: auto; margin: auto; }
+      li { min-height: 35svh; }
+      li[aria-current] h3 { color: var(--color-primary-bright); }
+
+      @media (min-width: 48rem) {
+        .steps { grid-template-columns: 1fr 1fr; align-items: start; }
+        #process-wheel { top: max(81px, 22svh); height: min(56svh, 42vw, 510px); }
+      }
+    }
+  }
+}

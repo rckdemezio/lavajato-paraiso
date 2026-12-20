@@ -8,6 +8,7 @@ import type { SceneStage } from "@/three/contract";
 const Runtime = dynamic(() => import("./WheelRuntime").catch(() => () => null), { ssr: false });
 
 export interface WheelProps {
+  target?: string;
   stage: SceneStage;
   progress: number;
 }
@@ -17,15 +18,29 @@ export default function Wheel(props: WheelProps) {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const check = () => setEnabled(motion.matches && !!window.WebGL2RenderingContext);
+    let frame = 0;
+    const check = () => {
+      cancelAnimationFrame(frame);
+      if (!motion.matches || !window.WebGL2RenderingContext) {
+        setEnabled(false);
+        return;
+      }
+      // Reserva uma pintura completa para o texto e os links antes de importar Three.
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => setEnabled(true));
+      });
+    };
     check();
     motion.addEventListener("change", check);
-    return () => motion.removeEventListener("change", check);
+    return () => {
+      cancelAnimationFrame(frame);
+      motion.removeEventListener("change", check);
+    };
   }, []);
 
   return (
     <div aria-hidden="true" className="wheel relative aspect-square w-full bg-[radial-gradient(closest-side,#93000b99,transparent)]">
-      <Image src="/images/roda.webp" alt="" fill unoptimized sizes="(max-width: 640px) 100vw, 600px" />
+      <Image src="/images/roda.webp" alt="" loading="eager" fill unoptimized sizes="(max-width: 640px) 100vw, 600px" />
       {enabled && <Runtime {...props} />}
     </div>
   );
