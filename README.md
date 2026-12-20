@@ -12,7 +12,7 @@ Use Node 24.x e npm. Rode `npm ci`, copie `.env.example` para `.env.local` se pr
 - B — Cena procedural em `src/three/ParaisoScene.ts` e alternativa estática.
 - C — Cabeçalho, abertura e processo com ScrollTrigger.
 - D — Serviços, diferencial, localização, FAQ, rodapé, SEO e acessibilidade.
-- Encerramento — Medições mobile e revisão do deploy. Tamanho do chunk 3D ainda indisponível até a integração.
+- Encerramento — Medições mobile e revisão do deploy. Repetir a medição do 3D após a integração na página principal.
 
 ## Conteúdo
 
@@ -39,3 +39,23 @@ No Chrome sem extensões, abra a página de produção e execute Lighthouse em m
 - TODO_PREENCHER — Domínio de produção (NEXT_PUBLIC_SITE_URL).
 - TODO_PREENCHER — Redes sociais, se houver.
 - TODO_PREENCHER — Tempos estimados por serviço, caso queira exibir.
+
+## Sessão B — roda procedural
+
+Acesse [o teste local](http://localhost:3000/teste-3d) após iniciar o servidor. A rota tem metadados de não indexação. Os botões Abertura, Espuma, Acabamento e Pneu selecionam respectivamente `hero`, `foam`, `finish` e `tire`. O controle percorre o progresso de 0 a 1. A página principal ainda não importa a cena.
+
+- `src/components/Wheel.tsx` reserva um quadrado e exibe o WebP transparente capturado da própria roda. A preferência de movimento reduzido evita o carregamento inicial do módulo 3D.
+- `src/components/WheelRuntime.tsx` cria um canvas por montagem. Ao trocar de etapa, preserva a instância. Sem contexto WebGL 2 ou em caso de perda, a imagem continua disponível.
+- `src/three/contract.ts` define a API. `src/three/ParaisoScene.ts` controla câmera, iluminação, partículas e descarte. `src/three/wheel.ts` contém a geometria sem modelos externos.
+- O teto é de 30 quadros por segundo, com DPR de até 1,5 abaixo de 768 px e 2 nas demais larguras. A cena pausa fora da área visível e com a aba oculta.
+- Na inspeção do canvas, `data-triangles` e `data-points` mostram as contagens de `renderer.info.render`. A roda usa 19.360 triângulos, incluindo as instâncias. A espuma usa 72 pontos durante a etapa e a transição de saída, sem triângulos adicionais.
+
+### Tamanho do 3D no build da Sessão B
+
+O manifesto `.next/react-loadable-manifest.json` associa três arquivos a `WheelRuntime`. A soma dos tamanhos minificados é **586.679 bytes** (572,9 KiB). Com `node:zlib.gzipSync` aplicado por arquivo, a soma é **148.350 bytes** (144,9 KiB). A transferência real depende da compressão do servidor. Esses números excluem o WebP e o código comum da página.
+
+| Arquivo | Bytes | Bytes gzip |
+| --- | ---: | ---: |
+| Three.js b536a0f1 | 356.644 | 84.397 |
+| Three.js bd904a5c | 223.014 | 60.748 |
+| Cena 813 | 7.021 | 3.205 |

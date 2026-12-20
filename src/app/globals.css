@@ -39,6 +39,9 @@
   --font-mono: var(--fira), monospace;
 }
 
+/* Esconde a imagem apenas depois do primeiro quadro, sem duplicar a silhueta. */
+.wheel:has(canvas[data-triangles]) > img { visibility: hidden; }
+
 @layer base {
   body { @apply bg-surface text-on-surface font-sans text-body; }
   h1, h2, h3 { @apply font-display font-bold tracking-tight; }
