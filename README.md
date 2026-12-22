@@ -64,7 +64,7 @@ O projeto funciona com os valores padrão. Para sobrescrevê-los, copie [`.env.e
 
 | Variável | Uso | Padrão |
 |---|---|---|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número com código do país e DDD | `5582982109350` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número com código do país e DDD | `5599999999999` |
 | `NEXT_PUBLIC_MAPS_URL` | Destino de “Abrir no mapa” | Busca pelo endereço cadastrado |
 | `NEXT_PUBLIC_SITE_URL` | Canonical, sitemap, JSON-LD e compartilhamento | localhost em desenvolvimento; domínio Vercel em produção |
 
