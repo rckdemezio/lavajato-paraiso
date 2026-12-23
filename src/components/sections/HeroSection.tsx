@@ -5,7 +5,7 @@
  * Manutenção: preservar a ordem visual da roda no celular e o CTA no HTML inicial.
  */
 import { business } from "@/data/paraiso";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { demoContactHref } from "@/lib/whatsapp";
 import ScrollWheel from "../ScrollWheel";
 
 export default function HeroSection() {
@@ -19,10 +19,10 @@ export default function HeroSection() {
           Aberto todos os dias, das {business.interval}
         </p>
         <h1 id="titulo" className="max-w-[22ch] text-balance uppercase">Lavagem e borracharia <span className="inline-block text-primary-bright">no mesmo lugar</span></h1>
-        <p className="mt-4 max-w-[48ch] text-on-surface-variant">Cuidado completo para o seu carro em Palmeira dos Índios, com atendimento direto no WhatsApp.</p>
+        <p className="mt-4 max-w-[48ch] text-on-surface-variant">Cuidado completo para o seu carro em {business.city}, com demonstração de atendimento pelo WhatsApp.</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href={buildWhatsAppUrl()} className="action gap-3 bg-primary px-5 hover:bg-primary-deep">
-            Pedir orçamento no WhatsApp
+          <a href={demoContactHref} className="action gap-3 bg-primary px-5 hover:bg-primary-deep">
+            Simular orçamento no WhatsApp
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </a>
           <a href="#servicos" className="action border border-outline-variant bg-surface-container px-5 hover:bg-surface-container-high">Ver serviços</a>

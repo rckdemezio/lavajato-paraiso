@@ -7,8 +7,8 @@
 import Image from "next/image";
 import { Upholstery } from "../Photos";
 import Interior from "../Interior";
-import { confirmedServices } from "@/data/paraiso";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { business, confirmedServices } from "@/data/paraiso";
+import { demoContactHref } from "@/lib/whatsapp";
 
 const icons: Record<string, string> = {
   "lavagem-simples": "M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13ZM9 15q0 3 3 3",
@@ -26,7 +26,7 @@ export default function ServicesSection() {
     <>
       <div className="stripe">
         <ul className="shell flex flex-wrap justify-between gap-3 py-5 font-mono text-xs uppercase sm:text-small">
-          {["Palmeira dos Índios • AL", "Segunda a domingo", "Lava Jato e Borracharia"].map(fact =>
+          {[`${business.city} • ${business.state}`, "Segunda a domingo", "Lava Jato e Borracharia"].map(fact =>
             <li key={fact} className="flex items-center gap-3"><span aria-hidden="true" className="text-primary-bright">✦</span>{fact}</li>)}
         </ul>
       </div>
@@ -47,8 +47,8 @@ export default function ServicesSection() {
               <h3>{item.title}</h3>
               <p className="mt-2 mb-5 text-on-surface-variant">{item.summary}</p>
               {item.estimatedTime && <p className="mb-3 font-mono text-small">{item.estimatedTime}</p>}
-              <a className="quote mt-auto" href={buildWhatsAppUrl({ serviceSlug: item.slug })}>
-                Pedir no WhatsApp<span className="sr-only"> para {item.title}</span><span aria-hidden="true">↗</span>
+              <a className="quote mt-auto" href={demoContactHref}>
+                Simular pedido no WhatsApp<span className="sr-only"> para {item.title}</span><span aria-hidden="true">↗</span>
               </a>
             </li>
           ))}
@@ -60,8 +60,8 @@ export default function ServicesSection() {
           <div className="shell grid items-center gap-8 py-12 md:grid-cols-2">
             <div>
               <h2 className="display"><span className="kicker">Diferencial da casa</span>Lavamos banco de couro e estofado</h2>
-              <p className="my-5 text-on-surface-variant">Peça uma avaliação presencialmente ou pelo WhatsApp.</p>
-              <a className="action bg-primary px-5 hover:bg-primary-deep" href={buildWhatsAppUrl({ serviceSlug: highlight.slug })}>Avaliar no WhatsApp</a>
+              <p className="my-5 text-on-surface-variant">Veja como funcionaria uma avaliação pelo WhatsApp.</p>
+              <a className="action bg-primary px-5 hover:bg-primary-deep" href={demoContactHref}>Simular avaliação no WhatsApp</a>
             </div>
             <Upholstery />
           </div>
@@ -79,7 +79,7 @@ export default function ServicesSection() {
                 <h3 className="display">{item.title}</h3>
                 <p className="mt-4 mb-2">{item.summary}</p>
                 {item.estimatedTime && <p>{item.estimatedTime}</p>}
-                <a className="quote" href={buildWhatsAppUrl({ serviceSlug: item.slug })}>Pedir no WhatsApp<span className="sr-only"> para {item.title}</span><span aria-hidden="true">↗</span></a>
+                <a className="quote" href={demoContactHref}>Simular pedido no WhatsApp<span className="sr-only"> para {item.title}</span><span aria-hidden="true">↗</span></a>
               </div>
             ))}
             {notice}

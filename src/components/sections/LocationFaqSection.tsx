@@ -1,13 +1,10 @@
 /**
- * Objetivo: facilitar a chegada e esclarecer dúvidas antes do contato.
- * Dependências: dados comerciais, URL validada do mapa e acordeão.
- * Estado/Fallback: endereço, telefone e links estão no HTML mesmo sem WebGL.
- * Manutenção: manter os horários e o telefone sincronizados com o JSON-LD.
+ * Objetivo: apresentar uma localização e um contato exclusivamente demonstrativos.
+ * Dependências: dados ilustrativos e acordeão.
  */
 import Image from "next/image";
 import { business } from "@/data/paraiso";
-import { env } from "@/lib/env";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { demoContactHref } from "@/lib/whatsapp";
 import Faq from "../Faq";
 import Map from "../Map";
 
@@ -15,6 +12,7 @@ function Details() {
   return (
     <div className="space-y-3 text-on-surface-variant">
       <address className="max-w-[44ch] not-italic">{business.address}</address>
+      <p className="text-small">Endereço fictício, apenas para demonstração.</p>
       <p>Segunda a domingo, das <span className="font-mono text-small text-white">{business.interval}</span></p>
     </div>
   );
@@ -27,9 +25,10 @@ export default function LocationFaqSection() {
         <h2 id="onde" className="mb-5 uppercase">Localização</h2>
         <Details />
         <Map />
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a className="action bg-primary px-5 hover:bg-primary-deep" href={env.mapsUrl}>Abrir no mapa</a>
-          <a className="action gap-2 border border-outline-variant bg-surface-container px-5 hover:bg-surface-container-high" href={`tel:+${business.number}`}>Ligar <span className="font-mono text-xs">{business.phone}</span></a>
+        <div id="contato-demonstrativo" className="mt-6 space-y-2 scroll-mt-24 rounded-card border border-outline-variant bg-surface-container p-4">
+          <h3 className="font-bold">Contato demonstrativo</h3>
+          <p className="font-mono text-small">{business.phone}</p>
+          <p className="text-small text-on-surface-variant">Número fictício. Nenhuma ligação ou mensagem será enviada.</p>
         </div>
       </section>
       <section aria-labelledby="duvidas">
@@ -50,7 +49,7 @@ export function SiteFooter() {
         </div>
         <Details />
         <div className="flex flex-col items-start gap-3 md:ml-auto">
-          <a className="action border border-outline-variant px-5 hover:bg-surface-container-high" href={buildWhatsAppUrl()}>Chamar no WhatsApp</a>
+          <a className="action border border-outline-variant px-5 hover:bg-surface-container-high" href={demoContactHref}>Simular contato no WhatsApp</a>
           <a className="action gap-2 border border-outline-variant px-5 hover:bg-surface-container-high" href={business.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram do Lava Jato Paraíso (abre em nova aba)">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" />

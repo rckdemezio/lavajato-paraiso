@@ -40,7 +40,7 @@ export default function SiteHeader({ quote }: { quote: string }) {
         <BrandMark />
         <div className="hidden lg:block"><Navigation /></div>
         <div className="flex items-center gap-2">
-          <a href={quote} className="action bg-primary px-2 text-xs hover:bg-primary-deep sm:px-5 sm:text-small">Pedir orçamento</a>
+          <a href={quote} className="action bg-primary px-2 text-xs hover:bg-primary-deep sm:px-5 sm:text-small">Simular orçamento</a>
           <button type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded={open}
             onClick={(event) => { event.currentTarget.focus(); dialog.current?.showModal(); setOpen(true); }}
             className="burger grid size-11 cursor-pointer place-content-center gap-[5px] rounded-button border border-outline-variant bg-surface-container lg:hidden">
@@ -70,7 +70,7 @@ export default function SiteHeader({ quote }: { quote: string }) {
           <CloseButton label="Fechar menu" onClick={() => dialog.current?.close()} />
         </div>
         <Navigation close={() => dialog.current?.close()} />
-        <a className="action mt-6 w-full gap-3 bg-primary" href={quote}>Pedir orçamento <span aria-hidden="true">↗</span></a>
+        <a className="action mt-6 w-full gap-3 bg-primary" href={quote} onClick={() => dialog.current?.close()}>Simular orçamento <span aria-hidden="true">↗</span></a>
       </dialog>
     </header>
   );

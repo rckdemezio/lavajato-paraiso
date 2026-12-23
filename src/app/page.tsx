@@ -6,13 +6,13 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import ProcessSection from "@/components/sections/ProcessSection";
 import LocationFaqSection, { SiteFooter } from "@/components/sections/LocationFaqSection";
 import FloatingContact from "@/components/FloatingContact";
-import { business, confirmedServices } from "@/data/paraiso";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { business } from "@/data/paraiso";
+import { demoContactHref } from "@/lib/whatsapp";
 import { env } from "@/lib/env";
 
-const title = `${business.name} | ${business.city}, AL`;
-const description = `Lavagem de carros, estofados e bancos de couro e vulcanização por dentro em ${business.city}. Todos os dias, das ${business.interval}. Peça orçamento no WhatsApp.`;
-const image = { url: new URL("/capa.png", env.siteUrl).href, width: 1200, height: 630, alt: title };
+const title = `${business.name} | Demonstração`;
+const description = `Lavagem de carros, estofados e bancos de couro e vulcanização por dentro em uma página demonstrativa. Dados de contato e endereço fictícios.`;
+const image = { url: new URL("/images/emblema.png", env.siteUrl).href, alt: title };
 
 export const metadata: Metadata = {
   title, description,
@@ -23,35 +23,15 @@ export const metadata: Metadata = {
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "AutoRepair",
+  "@type": "WebSite",
   name: business.name,
-  description,
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Serviços de lava jato e borracharia",
-    itemListElement: confirmedServices.map(service => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: service.title, description: service.summary },
-    })),
-  },
   url: env.siteUrl,
   image: image.url,
-  telephone: `+${business.number}`,
-  sameAs: [business.instagram],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: business.street, addressLocality: business.city,
-    addressRegion: business.state, addressCountry: "BR",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: business.hours.days.map(day => `https://schema.org/${day}`),
-    opens: business.hours.opens, closes: business.hours.closes,
-  },
+  description,
 };
 
 export default function Home() {
-  const quote = buildWhatsAppUrl();
+  const quote = demoContactHref;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

@@ -1,10 +1,6 @@
 # Lava Jato e Borracharia Paraíso
 
-Página de serviços para o Lava Jato e Borracharia Paraíso, em Palmeira dos Índios, AL. O visitante escolhe o serviço, vê o antes e depois do interior do carro e abre o WhatsApp com o pedido de orçamento já preenchido.
-
-![Página inicial no desktop com o botão de orçamento e a roda 3D](docs/media/desktop-inicio.png)
-
-**Demonstrações em vídeo** · [Desktop em MP4](https://raw.githubusercontent.com/rckdemezio/lavajato-paraiso/main/docs/media/paraiso-desktop.mp4) · [Celular em MP4](https://raw.githubusercontent.com/rckdemezio/lavajato-paraiso/main/docs/media/paraiso-mobile.mp4)
+Página demonstrativa de serviços para o Lava Jato e Borracharia Paraíso. O visitante escolhe o serviço, vê o antes e depois do interior do carro e pode consultar um contato fictício. Nenhuma ligação, mensagem ou consulta a um endereço real é realizada.
 
 ## Resultado em produção
 
@@ -22,9 +18,9 @@ Resultado de uma execução do PageSpeed Insights apresentada pelo desenvolvedor
 
 ## Experiência no celular
 
-| Abertura | Navegação | Painel em 3D | Processo |
-|:---:|:---:|:---:|:---:|
-| ![Início e orçamento](docs/media/mobile-inicio.png) | ![Menu de seções](docs/media/mobile-menu.png) | ![Vista explodida ilustrativa](docs/media/mobile-painel.png) | ![Roda e etapas do processo](docs/media/mobile-processo.png) |
+| Painel em 3D | Processo |
+|:---:|:---:|
+| ![Vista explodida ilustrativa](docs/media/mobile-painel.png) | ![Roda e etapas do processo](docs/media/mobile-processo.png) |
 
 <details>
 <summary>Ver serviços, painel e processo no desktop</summary>
@@ -37,7 +33,7 @@ Resultado de uma execução do PageSpeed Insights apresentada pelo desenvolvedor
 
 </details>
 
-As [capturas e gravações](docs/media) foram feitas com Playwright no Chromium, em 1366 × 768 e 412 × 892. Os vídeos mostram o build local de produção, sem áudio. A vista explodida do painel é uma ilustração baseada na foto.
+As [capturas](docs/media) foram feitas com Playwright no Chromium, em 1366 × 768 e 412 × 892. As mídias antigas com localização real foram retiradas da versão demonstrativa. A vista explodida do painel é uma ilustração baseada na foto.
 
 ## Executar localmente
 
@@ -64,8 +60,6 @@ O projeto funciona com os valores padrão. Para sobrescrevê-los, copie [`.env.e
 
 | Variável | Uso | Padrão |
 |---|---|---|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número com código do país e DDD | `5599999999999` |
-| `NEXT_PUBLIC_MAPS_URL` | Destino de “Abrir no mapa” | Busca pelo endereço cadastrado |
 | `NEXT_PUBLIC_SITE_URL` | Canonical, sitemap, JSON-LD e compartilhamento | localhost em desenvolvimento; domínio Vercel em produção |
 
 **Antes de publicar na Vercel**, defina o domínio HTTPS em `NEXT_PUBLIC_SITE_URL` e refaça o build. A publicação do código no GitHub é independente da configuração do domínio.
@@ -77,13 +71,13 @@ O projeto funciona com os valores padrão. Para sobrescrevê-los, copie [`.env.e
 | [src/app](src/app) | Next.js App Router, estilos Tailwind, metadados e rotas |
 | [src/components](src/components) | Seções, menu, FAQ, fotos e controles acessíveis |
 | [src/data](src/data) | Serviços, dados do estabelecimento e textos aprovados |
-| [src/lib](src/lib) | Configuração, links de WhatsApp e carregamento após a pintura |
+| [src/lib](src/lib) | Configuração, contato demonstrativo e carregamento após a pintura |
 | [src/three](src/three) | Roda procedural, câmera, partículas e ciclo de vida do WebGL |
 | [public/images](public/images) | Logotipos, fotos e imagem estática da roda |
 
 ## Desempenho e acessibilidade
 
-O HTML inicial inclui o texto e os links de orçamento. No celular, o primeiro gesto ativa o WebGL. A preferência por movimento reduzido mantém a roda estática. O mapa só é solicitado após o toque.
+O HTML inicial inclui o texto e os links de orçamento. No celular, o primeiro gesto ativa o WebGL. A preferência por movimento reduzido mantém a roda estática. O mapa é apenas ilustrativo e não consulta serviços externos.
 
 | Lighthouse mobile | Desempenho | Acessibilidade | SEO | LCP | CLS |
 |---|---:|---:|---:|---:|---:|
@@ -93,7 +87,7 @@ A auditoria inicial não inclui o custo do primeiro gesto no celular. O [histór
 
 ## Mapa por sessão
 
-- A — App Router, fontes e tokens em `src/app`, dados em `src/data/paraiso.ts`, configuração e mensagens em `src/lib`.
+- A — App Router, fontes e tokens em `src/app`, dados em `src/data/paraiso.ts`, configuração e contato demonstrativo em `src/lib`.
 - B — Cena procedural em `src/three/ParaisoScene.ts` e alternativa estática.
 - C — Cabeçalho, abertura e processo com ScrollTrigger.
 - D — Serviços, diferencial, localização, FAQ, rodapé, SEO e acessibilidade.
@@ -103,14 +97,14 @@ A auditoria inicial não inclui o custo do primeiro gesto no celular. O [histór
 
 A fonte de dados é `src/data/paraiso.ts`.
 
-1. Para cadastrar um serviço, use `service(slug, detalhes)` com slug único e estável. Defina `category` como `lava-jato` ou `borracharia`, preencha `title`, `summary` e `includes` e mantenha `confirmed: false` até a confirmação do dono. Use `confirmedServices` nas telas e nos links. O título também entra na mensagem de orçamento.
+1. Para cadastrar um serviço, use `service(slug, detalhes)` com slug único e estável. Defina `category` como `lava-jato` ou `borracharia`, preencha `title`, `summary` e `includes` e mantenha `confirmed: false` até a confirmação do dono. Use `confirmedServices` nas telas.
 2. Para exibir a duração, informe `estimatedTime` nos detalhes apenas após confirmação. Se ausente ou vazio, o cartão omite o campo. O orçamento é feito na avaliação. Reserve `highlight: true` para o diferencial e confira a chamada de destaque em `ServicesSection.tsx`.
-3. Para mudar o horário, altere `hours.opens` e `hours.closes` no formato de 24 horas HH:MM. A página, o FAQ e o JSON-LD usam os mesmos horários. Se mudarem os dias, atualize `hours.days` com os nomes do schema.org e ajuste os textos no FAQ, em `HeroSection.tsx`, em `LocationFaqSection.tsx` e na descrição de `page.tsx`.
-4. Rode o lint e o build. Confira os cartões e os links pré-preenchidos sem enviar mensagens. Compare o horário publicado com o JSON-LD no HTML da rota principal.
+3. Para mudar o horário, altere `hours.opens` e `hours.closes` no formato de 24 horas HH:MM. A página e o FAQ usam os mesmos horários. Se mudarem os dias, atualize `hours.days` com os nomes do schema.org e ajuste os textos no FAQ, em `HeroSection.tsx` e em `LocationFaqSection.tsx`.
+4. Rode o lint e o build. Confira os cartões e os links para o contato demonstrativo. O JSON-LD descreve somente o site, sem telefone ou endereço.
 
 ## Interações e imagens
 
-A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanha a rolagem e conserva a pinça fixa. Three aguarda a primeira pintura e, no celular, a primeira interação ou rolagem. GSAP carrega na aproximação da borracharia. Com movimento reduzido a roda fica estática. A fachada do mapa é uma textura CSS decorativa. Apenas o botão “Carregar Google Maps” cria o iframe, usando o endereço do cadastro. “Abrir no mapa” continua usando NEXT_PUBLIC_MAPS_URL quando configurada.
+A cena usa o mesmo canvas no hero, na borracharia e no processo. O giro acompanha a rolagem e conserva a pinça fixa. Three aguarda a primeira pintura e, no celular, a primeira interação ou rolagem. GSAP carrega na aproximação da borracharia. Com movimento reduzido a roda fica estática. O mapa é uma textura CSS decorativa que indica a localização fictícia, sem integração externa. As ações de orçamento levam ao contato demonstrativo na própria página.
 
 ### Como publicar fotos
 
@@ -127,10 +121,9 @@ As âncoras usam rolagem suave apenas quando o navegador permite movimento. No c
 ## Checklist Vercel
 
 - [ ] Importar como Next.js, raiz do repositório, Node 24.x, instalação com npm ci e build com npm run build.
-- [ ] Verificar NEXT_PUBLIC_WHATSAPP_NUMBER. Padrão 5582982109350, com 55, DDD e número sem pontuação.
-- [ ] Definir NEXT_PUBLIC_MAPS_URL ou testar a busca automática pelo endereço completo.
+- [ ] Confirmar que o telefone e o endereço são fictícios e que nenhuma ação abre serviço externo de contato ou localização.
 - [ ] Configurar o domínio e NEXT_PUBLIC_SITE_URL com origem HTTPS. O padrão em desenvolvimento é http://localhost:3000; em produção, https://lavajato-paraiso.vercel.app. Refazer o build após alterar variáveis públicas.
-- [ ] Conferir mensagens, ligação, mapa, teclado, movimento reduzido, canonical, imagem social, robots e sitemap no domínio final.
+- [ ] Conferir contato e mapa demonstrativos, teclado, movimento reduzido, canonical, imagem social, robots e sitemap no domínio final.
 
 ## Medição mobile
 
@@ -139,6 +132,5 @@ No Chrome sem extensões, abra a página de produção e execute Lighthouse em m
 ## Pendências do dono
 
 - TODO_PREENCHER — Confirmar significado e categoria de “conserto de painel de carro e moto”. O slug conserto-painel segue oculto e a categoria é provisória.
-- TODO_PREENCHER — Link direto do Google Maps (NEXT_PUBLIC_MAPS_URL).
-- Instagram oficial integrado ao rodapé e ao JSON-LD.
+- Instagram oficial integrado ao rodapé.
 - TODO_PREENCHER — Tempos estimados por serviço, caso queira exibir.

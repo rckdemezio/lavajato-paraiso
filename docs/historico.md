@@ -74,3 +74,7 @@ Na abertura, o pneu em SVG ocupa somente a área da roda. No celular o indicador
 ### Medição com a nova montagem e o pneu de abertura
 
 Lighthouse mobile no build de produção local, três execuções. Desempenho 96, 100 e 99 (mediana 99), acessibilidade e SEO 100 nas três, LCP mediano 1,89 s e CLS 0. No celular, o custo do WebGL ocorre após o primeiro gesto e fica fora da auditoria inicial de navegação.
+
+### Versão demonstrativa
+
+Os dados de telefone e endereço foram substituídos por informações fictícias. O contato e o mapa são locais à página; o JSON-LD descreve apenas o site, e a imagem social passa a usar o emblema. Retiradas as capturas e gravações que exibiam localização real.

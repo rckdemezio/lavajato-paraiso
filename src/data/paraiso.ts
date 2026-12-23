@@ -10,15 +10,15 @@ function formatHour(time: string) {
   return Number(hour) + "h" + (minutes === "00" ? "" : minutes);
 }
 
-const city = "Palmeira dos Índios";
-const state = "AL";
-const street = "Rua Clodoaldo da Fonseca, nº 682, Bairro Paraíso";
+// Dados exclusivamente ilustrativos, sem contato ou localização reais.
+const city = "Cidade Exemplo";
+const state = "UF";
+const street = "Rua Exemplo, nº 123, Bairro Modelo";
 export const business = {
   name: "Lava Jato e Borracharia Paraíso",
   city, state, street,
   address: `${street}, ${city} - ${state}`,
-  phone: "(82) 98210-9350",
-  number: "5582982109350",
+  phone: "(00) 00000-0000",
   instagram: "https://www.instagram.com/lavajato_e.borracharia_paraiso/",
   hours,
   interval: `${formatHour(hours.opens)} às ${formatHour(hours.closes)}`,
@@ -26,8 +26,8 @@ export const business = {
 
 export const policies = {
   pricingNote: "Orçamento na avaliação",
-  pricing: "O valor é informado na avaliação, sem compromisso, presencialmente ou pelo WhatsApp.",
-  scheduling: "Chame no WhatsApp para combinar seu atendimento.",
+  pricing: "Nesta demonstração, o orçamento é apresentado como uma avaliação sem compromisso.",
+  scheduling: "O atendimento por WhatsApp é ilustrativo nesta demonstração.",
 } as const;
 
 /** A confirmação controla tanto a publicação quanto as mensagens de orçamento. */

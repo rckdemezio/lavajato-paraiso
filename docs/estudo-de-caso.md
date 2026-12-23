@@ -5,11 +5,11 @@
 
 ## Contexto e objetivo
 
-Página comercial para um estabelecimento em Palmeira dos Índios, AL, com foco em apresentar serviços e facilitar pedidos de orçamento pelo WhatsApp.
+Página demonstrativa de um lava jato e borracharia, com foco em apresentar serviços e ilustrar pedidos de orçamento por WhatsApp. Telefone e endereço são fictícios.
 
 ## Solução técnica
 
-Next.js, React, TypeScript, Tailwind CSS, Three.js e GSAP. Conteúdo comercial centralizado, HTML inicial com informações essenciais, carregamento progressivo de WebGL, alternativa estática para movimento reduzido, mapa sob demanda e metadados estruturados.
+Next.js, React, TypeScript, Tailwind CSS, Three.js e GSAP. Conteúdo comercial centralizado, HTML inicial com informações essenciais, carregamento progressivo de WebGL, alternativa estática para movimento reduzido, mapa ilustrativo e metadados estruturados.
 
 ## Evidência
 

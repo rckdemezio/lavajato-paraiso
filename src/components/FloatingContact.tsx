@@ -38,7 +38,7 @@ export default function FloatingContact({ href }: { href: string }) {
   }, []);
 
   return (
-    <a ref={link} href={href} aria-label="Pedir orçamento no WhatsApp"
+    <a ref={link} href={href} aria-label="Simular orçamento no WhatsApp"
       className="invisible fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 grid size-12 place-items-center rounded-full bg-whatsapp text-white motion-safe:hover:scale-105">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
         <path fillRule="evenodd" d="M12 1a10.7 10.7 0 0 0-9.32 16L1 23l6.16-1.62A10.7 10.7 0 1 0 12 1Zm0 2a8.7 8.7 0 1 1-4.54 16.12l-3.6.95.98-3.47A8.7 8.7 0 0 1 12 3Z"/>
